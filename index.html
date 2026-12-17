@@ -348,6 +348,9 @@
   .bars-src{margin:14px 0 0;font:400 12.5px/1.55 var(--sans);color:var(--muted)}
   .bars-src a{color:var(--ink-2)}
   .tips h3{margin-bottom:16px}
+  /* CHỮ HOA ĐẦU ĐOẠN: khớp đúng 2 dòng */
+  #khoi-1 .intro p::first-letter{float:none;padding:0;margin-right:.12em;font-size:inherit;line-height:inherit;-webkit-initial-letter:2;initial-letter:2;font-family:var(--display);font-weight:800;color:var(--ink)}
+  @supports not ((initial-letter:2) or (-webkit-initial-letter:2)){#khoi-1 .intro p::first-letter{float:left;font-size:3.55em;line-height:.74;padding:.06em .12em 0 0;margin:0}}
 </style>
 </head>
 <body>
@@ -380,11 +383,11 @@
   <!-- SAPO PHƯƠNG ÁN 2 (nếu giảng viên không kể cảnh đó):
   <p class="sapo">Chụp một tấm ảnh đề bài, ứng dụng AI trả về đáp án. Cũng công cụ ấy, có sinh viên nhờ ra câu hỏi để tự luyện từ vựng. Khác biệt giữa hai cách dùng chỉ lộ ra vào lúc không ai còn điện thoại trong tay.</p>
   -->
-  <div class="byline"><span>Bài và video: <b>Trần Ngọc Đức</b></span><span>Đọc khoảng 8 phút</span><span>Kèm bài kiểm tra 5 câu</span></div>
+  <div class="byline"><span>Tác giả: <b>Trần Ngọc Đức</b></span><span>Đọc khoảng 8 phút</span><span>Kèm bài kiểm tra 5 câu</span></div>
   </div>
 
 <main class="wrap">
-<nav class="toc" aria-label="Mục lục"><details open><summary><span class="toc-ic" aria-hidden="true"></span>Mục lục</summary><ol><li><a href="#khoi-1"><span>01</span>Lên bảng thì không làm nổi</a></li><li><a href="#khoi-2"><span>02</span>Gần như ai cũng dùng, ít ai được chỉ cách dùng</a></li><li><a href="#khoi-3"><span>03</span>Chụp đề, chép đáp án</a></li><li><a href="#khoi-4"><span>04</span>Khi bị hỏi lại trên lớp</a></li><li><a href="#thu-tu-lam"><span>05</span>Năm câu, không dùng AI</a></li><li><a href="#khoi-6"><span>06</span>Nhờ AI ra đề cho mình</a></li><li><a href="#khoi-7"><span>07</span>Cùng công cụ, khác cách dùng</a></li><li><a href="#khoi-8"><span>08</span>Vấn đáp và viết tay</a></li><li><a href="#khoi-9"><span>09</span>Nếu được chọn lại</a></li></ol></details></nav>
+<nav class="toc" aria-label="Mục lục"><details open><summary><span class="toc-ic" aria-hidden="true"></span>Mục lục</summary><ol><li><a href="#khoi-1"><span>01</span>Lên bảng thì không làm nổi</a></li><li><a href="#khoi-2"><span>02</span>Gần như ai cũng dùng, ít ai được chỉ cách dùng</a></li><li><a href="#khoi-3"><span>03</span>Chụp đề, chép đáp án</a></li><li><a href="#khoi-4"><span>04</span>Khi bị hỏi lại trên lớp</a></li><li><a href="#thu-tu-lam"><span>05</span>Thử sức với 5 câu ngữ pháp</a></li><li><a href="#khoi-6"><span>06</span>Nhờ AI ra đề cho mình</a></li><li><a href="#khoi-7"><span>07</span>Cùng công cụ, khác cách dùng</a></li><li><a href="#khoi-8"><span>08</span>Vấn đáp và viết tay</a></li><li><a href="#khoi-9"><span>09</span>Nếu được chọn lại</a></li></ol></details></nav>
 
 <!-- ================= KHỐI 1 ================= -->
 <section data-thread="gv" id="khoi-1" data-tag="Bài ở nhà, bài trên bảng">
@@ -415,14 +418,14 @@
 <!-- ================= KHỐI 2 ================= -->
 <section data-thread="gv" id="khoi-2" data-tag="98,9% sinh viên dùng AI">
   <header class="chap"><div class="chap-t"><span class="num">02</span><h2>Gần như ai cũng dùng, ít ai được chỉ cách dùng</h2></div></header>
-  <p class="reveal">Huy và Bảo không phải trường hợp hiếm. Tháng 5/2025, Tạp chí Quản lý nhà nước đăng khảo sát của ThS. Tạ Tường Vi (Trường Đại học Lao động - Xã hội) với 500 sinh viên ở 10 trường đại học tại Hà Nội, trong đó có Đại học Kinh tế Quốc dân, Đại học Ngoại thương và Đại học Hà Nội, về việc dùng trí tuệ nhân tạo.</p>
+  <p class="reveal">Chuyện cô Hằng gặp không chỉ xảy ra ở một lớp. Tháng 5/2025, Tạp chí Quản lý nhà nước đăng khảo sát của ThS. Tạ Tường Vi (Trường Đại học Lao động - Xã hội) với 500 sinh viên ở 10 trường đại học tại Hà Nội, trong đó có Đại học Kinh tế Quốc dân, Đại học Ngoại thương và Đại học Hà Nội, về việc dùng trí tuệ nhân tạo.</p>
   <div class="stats reveal">
     <div class="stat"><b>98,9%</b><small>sinh viên được hỏi có dùng AI cho học tập và giải trí.</small></div>
     <div class="stat key"><b>17%</b><small>cho biết từng được giảng viên hoặc nhà trường hướng dẫn cách dùng AI trong học tập.</small></div>
   </div>
-  <figure class="bars reveal"><figcaption class="bars-h">Công cụ AI sinh viên từng dùng <small>(chọn được nhiều công cụ)</small></figcaption><div class="bar-r"><span class="bl">ChatGPT</span><span class="bt"><i style="width:96.9%"></i></span><span class="bv">96,9%</span></div><div class="bar-r"><span class="bl">Gemini</span><span class="bt"><i style="width:66.4%" class=hl></i></span><span class="bv">66,4%</span></div><div class="bar-r"><span class="bl">AI dịch thuật</span><span class="bt"><i style="width:52.7%"></i></span><span class="bv">52,7%</span></div><div class="bar-r"><span class="bl">AI tạo ảnh, video</span><span class="bt"><i style="width:35.1%"></i></span><span class="bv">35,1%</span></div><div class="bar-r"><span class="bl">DeepSeek</span><span class="bt"><i style="width:29.0%"></i></span><span class="bv">29,0%</span></div><div class="bar-r"><span class="bl">Grammarly</span><span class="bt"><i style="width:23.7%"></i></span><span class="bv">23,7%</span></div><p class="bars-src">Câu hỏi nhiều lựa chọn: “Bạn đã từng sử dụng công cụ AI nào sau đây?”. 22,9% chọn các công cụ khác. Nguồn: Tạ Tường Vi, <a href="https://www.quanlynhanuoc.vn/2025/05/27/sinh-vien-viet-nam-voi-viec-su-dung-tri-tue-nhan-tao-thuc-trang-nhan-thuc-va-dinh-huong/" target="_blank" rel="noopener">Tạp chí Quản lý nhà nước</a>, 27/05/2025.</p></figure>
-  <p class="reveal">Gemini, công cụ cả Huy và Bảo cùng dùng, đứng thứ hai với 66,4%. Hỏi AI đóng vai trò gì trong việc học, 84% sinh viên trả lời là công cụ hỗ trợ, 14% thừa nhận AI vừa hỗ trợ vừa thay mình suy nghĩ, 2% nói AI thay hẳn phần tư duy. 77% cho biết có kiểm tra lại thông tin AI đưa ra.</p>
-  <p class="reveal">Nhưng chỉ 17% từng được hướng dẫn, trong khi 88,5% cho rằng kỹ năng dùng AI nên được dạy như một phần của chương trình học. Theo tác giả khảo sát, việc dùng AI của sinh viên “gần như là tự phát”, giống như Bảo tự mò từ đầu.</p>
+  <figure class="bars reveal"><figcaption class="bars-h">Công cụ AI sinh viên từng dùng <small>(chọn được nhiều công cụ)</small></figcaption><div class="bar-r"><span class="bl">ChatGPT</span><span class="bt"><i style="width:96.9%"></i></span><span class="bv">96,9%</span></div><div class="bar-r"><span class="bl">Gemini</span><span class="bt"><i style="width:66.4%"></i></span><span class="bv">66,4%</span></div><div class="bar-r"><span class="bl">AI dịch thuật</span><span class="bt"><i style="width:52.7%"></i></span><span class="bv">52,7%</span></div><div class="bar-r"><span class="bl">AI tạo ảnh, video</span><span class="bt"><i style="width:35.1%"></i></span><span class="bv">35,1%</span></div><div class="bar-r"><span class="bl">DeepSeek</span><span class="bt"><i style="width:29.0%"></i></span><span class="bv">29,0%</span></div><div class="bar-r"><span class="bl">Grammarly</span><span class="bt"><i style="width:23.7%"></i></span><span class="bv">23,7%</span></div><p class="bars-src">Câu hỏi nhiều lựa chọn: “Bạn đã từng sử dụng công cụ AI nào sau đây?”. 22,9% chọn các công cụ khác. Nguồn: Tạ Tường Vi, <a href="https://www.quanlynhanuoc.vn/2025/05/27/sinh-vien-viet-nam-voi-viec-su-dung-tri-tue-nhan-tao-thuc-trang-nhan-thuc-va-dinh-huong/" target="_blank" rel="noopener">Tạp chí Quản lý nhà nước</a>, 27/05/2025.</p></figure>
+  <p class="reveal">ChatGPT dẫn đầu với 96,9%, Gemini đứng thứ hai với 66,4%. Hỏi AI đóng vai trò gì trong việc học, 84% sinh viên trả lời là công cụ hỗ trợ, 14% thừa nhận AI vừa hỗ trợ vừa thay mình suy nghĩ, 2% nói AI thay hẳn phần tư duy. 77% cho biết có kiểm tra lại thông tin AI đưa ra.</p>
+  <p class="reveal">Nhưng chỉ 17% từng được hướng dẫn, trong khi 88,5% cho rằng kỹ năng dùng AI nên được dạy như một phần của chương trình học. Theo tác giả khảo sát, việc dùng AI của sinh viên “gần như là tự phát”, chưa có định hướng chính thức từ nhà trường.</p>
   <p class="reveal">Khi được hỏi để AI viết bài thay có phải là thiếu trung thực hay không, 22,1% trả lời chắc chắn có, 19,1% cho rằng không có gì sai, còn quá nửa chọn "tuỳ tình huống".</p>
   <p class="src reveal">Nguồn: <a href="https://www.quanlynhanuoc.vn/2025/05/27/sinh-vien-viet-nam-voi-viec-su-dung-tri-tue-nhan-tao-thuc-trang-nhan-thuc-va-dinh-huong/" target="_blank" rel="noopener">Sinh viên Việt Nam với việc sử dụng trí tuệ nhân tạo: thực trạng, nhận thức và định hướng</a>, Tạp chí Quản lý nhà nước, 27/05/2025.</p>
   <p class="reveal">Các con số cho biết gần như ai cũng dùng AI. Chúng không cho thấy một buổi tối làm bài diễn ra thế nào, và vì sao bài nộp tốt mà lên bảng lại không làm được.</p>
@@ -463,8 +466,8 @@
   </section>
 
 <!-- ================= KHỐI 5: MINI-TEST ================= -->
-<section id="thu-tu-lam" data-tag="Thử tự làm 5 câu">
-  <header class="chap"><div class="chap-t"><span class="num">05</span><h2>Năm câu, không dùng AI</h2></div></header>
+<section id="thu-tu-lam" data-tag="Thử sức với 5 câu ngữ pháp">
+  <header class="chap"><div class="chap-t"><span class="num">05</span><h2>Thử sức với 5 câu ngữ pháp</h2></div></header>
   <p class="reveal">Năm câu dưới đây xoay quanh đúng những phần cô Hằng nhắc tới: thì hiện tại hoàn thành, thì quá khứ, câu so sánh và câu bị động. Bạn làm không tra cứu, không hỏi AI. Đồng hồ bắt đầu chạy khi bạn bấm nút. Chấm xong, mỗi câu có một dòng giải thích.</p>
     <div class="quiz">
     <h3>Chọn đáp án đúng</h3>
