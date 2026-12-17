@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cùng một con AI, hai sinh viên, hai kết quả</title>
-<meta name="description" content="Ở lớp tiếng Anh cơ bản, cùng một ứng dụng AI trên điện thoại, có sinh viên dùng để chép bài, có người dùng để tập nói. E-magazine theo chân hai sinh viên và giảng viên dạy họ.">
+<title>Cùng ứng dụng AI, hai sinh viên, hai cách dùng</title>
+<meta name="description" content="Cùng những ứng dụng AI, có sinh viên chụp đề để lấy đáp án, có người nhờ AI ra câu hỏi để tự luyện từ vựng. E-magazine theo chân hai sinh viên và một giảng viên tiếng Anh.">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Cùng một con AI, hai sinh viên, hai kết quả">
-<meta property="og:description" content="Ở lớp tiếng Anh cơ bản, cùng một ứng dụng AI, có sinh viên dùng để chép bài, có người dùng để tập nói.">
+<meta property="og:title" content="Cùng ứng dụng AI, hai sinh viên, hai cách dùng">
+<meta property="og:description" content="Cùng những ứng dụng AI, có sinh viên chụp đề để lấy đáp án, có người nhờ AI ra câu hỏi để tự luyện từ vựng.">
 <meta property="og:url" content="https://dirktran.github.io/cung-mot-con-ai/">
 <meta property="og:image" content="https://dirktran.github.io/cung-mot-con-ai/media/bia.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141826'/%3E%3Ccircle cx='22' cy='32' r='10' fill='%23d1603d'/%3E%3Ccircle cx='42' cy='32' r='10' fill='%2323897f'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230e0e0e'/%3E%3Crect x='8' y='14' width='22' height='36' fill='%23b00008'/%3E%3Crect x='34' y='14' width='22' height='36' fill='%23ffffff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Serif:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Serif:ital,wdth,wght@0,100,400;0,100,600;1,62.5,800;1,100,400;1,100,600&display=swap" rel="stylesheet">
 <!--
   ============================================================
   CÁCH SỬA TRANG NÀY (đọc HUONG-DAN.md để biết chi tiết)
@@ -24,283 +24,451 @@
   ============================================================
 -->
 <style>
+  /* Chữ và màu học từ phong cách Kallaway: tít sans rất đậm, khít; mỗi tít chỉ một cụm serif nghiêng hẹp;
+     bìa nền gần đen; đúng một màu nhấn đỏ. Xanh lá chỉ mang nghĩa "tốt". Thân bài nền sáng trung tính cho dễ đọc. */
   :root{
-    --ink:#1a1c24; --paper:#ffffff; --soft:#f4f6fb; --muted:#5f6b80; --line:#e3e7ef;
-    --a:#c2532f; --a-soft:#fdf1ec;
-    --b:#1f7d74; --b-soft:#e8f5f3;
-    --gv:#3b4cb8; --gv-soft:#eef0fb;
-    --hero:#141826;
-    --ph:#fff3bf; --ph-ink:#6b5400;
+    --paper:#f3f3f1; --paper-2:#e3e3e0; --ink:#0e0e0e; --ink-2:#2e2e2e; --muted:#666; --line:#d2d2ce;
+    --a:#b00008;   /* mạch A: chép = màu nhấn đỏ duy nhất */
+    --b:#1d7f45;   /* mạch B: học = xanh "đạt" */
+    --gv:#0e0e0e;  /* giảng viên: mực đen, không thêm màu */
+    --ph:#fff1a8; --ph-ink:#5c4a00;
+    --display:"Be Vietnam Pro","Segoe UI",Roboto,Arial,sans-serif;
+    --accent:"Noto Serif",Cambria,"Times New Roman",serif; /* dùng nghiêng 800, font-stretch 62.5% */
+    --serif:"Noto Serif",Cambria,"Times New Roman",serif;
     --sans:"Be Vietnam Pro","Segoe UI",Roboto,Arial,sans-serif;
-    --serif:"Noto Serif","Times New Roman",Cambria,serif;
   }
+  .acc{font-family:var(--accent);font-style:italic;font-weight:800;font-stretch:62.5%;letter-spacing:0}
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;background:var(--paper);color:var(--ink);font:19px/1.75 var(--sans);overflow-x:hidden}
-  body.draft{padding-bottom:36px}
+  body{margin:0;background:var(--paper);color:var(--ink);font:19px/1.72 var(--serif);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  body.draft{padding-bottom:40px}
   img,video{max-width:100%;display:block}
-  a{color:var(--gv)}
+  a{color:var(--ink);text-decoration-color:var(--a);text-underline-offset:3px}
+  ::selection{background:#f1c9cb}
 
   /* ---------- chế độ nháp ---------- */
-  .draftbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#222;color:#ffd84d;font:12.5px/1.4 var(--sans);text-align:center;padding:7px 10px}
-  .draftbar i{font-style:normal;background:var(--ph);color:var(--ph-ink);padding:0 5px;border-radius:3px}
+  .draftbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--ink);color:#f2d95c;font:12.5px/1.4 var(--sans);text-align:center;padding:9px 10px}
+  .draftbar i{font-style:normal;background:var(--ph);color:var(--ph-ink);padding:0 5px}
   body.draft .draftbar{display:block}
   .ed{display:none}
   body.draft .ed{display:block}
   body.draft span.ed{display:inline-block}
-  .ph{background:var(--ph);color:var(--ph-ink);border-radius:4px;padding:1px 6px;font-size:.9em;font-style:normal}
+  .ph{background:var(--ph);color:var(--ph-ink);padding:1px 5px;font:500 .82em/1.5 var(--sans);font-style:normal}
+  .note{font:14px/1.6 var(--sans);color:#4d4200;background:#fbf3c9;border-left:3px solid #d9b92b;padding:10px 14px;margin:0 0 24px}
+  .note b{color:#2e2700}
 
-  #progress{position:fixed;top:0;left:0;height:4px;width:0;z-index:50;background:linear-gradient(90deg,var(--a),var(--gv),var(--b))}
-  #thread{position:fixed;right:12px;bottom:18px;z-index:50;font:600 12px/1 var(--sans);padding:8px 12px;border-radius:99px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.15);opacity:0;transition:opacity .3s;pointer-events:none}
-  body.draft #thread{bottom:48px}
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:50;background:var(--ink);transition:background .3s}
+  #thread{position:fixed;left:0;top:3px;z-index:50;font:600 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:7px 12px;background:var(--paper);border:1px solid var(--line);border-left:0;border-top:0;opacity:0;transition:opacity .3s;pointer-events:none}
   #thread.on{opacity:1}
 
-  /* ---------- bìa ---------- */
-  .hero{background:radial-gradient(120% 80% at 0% 0%,rgba(209,96,61,.35),transparent 60%),radial-gradient(120% 80% at 100% 0%,rgba(35,137,127,.35),transparent 60%),var(--hero);color:#fff;text-align:center;padding:64px 18px 0}
-  .pill{display:inline-block;font:700 12px/1 var(--sans);letter-spacing:.14em;padding:8px 14px;border-radius:4px;background:var(--a);color:#fff}
-  h1{margin:0;font-weight:inherit}
-  .tier1{display:block;font:700 clamp(32px,6vw,60px)/1.15 var(--sans);margin:22px 0 6px}
-  .tier2{display:block;font:600 clamp(15px,2.4vw,20px)/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#a9c7ff}
-  .tier3{display:block;font:800 clamp(40px,8vw,84px)/1.3 var(--sans);text-transform:uppercase;margin:0 0 26px;padding-top:.12em;
-    background:linear-gradient(90deg,#ff9a72,#7fe0d3);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero-media{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;border-radius:14px 14px 0 0;overflow:hidden;aspect-ratio:16/6}
-  .hero-media > div{position:relative;display:flex;align-items:center;justify-content:center;font:600 13px/1.4 var(--sans);padding:12px;color:rgba(255,255,255,.85)}
-  .hero-media .ma{background:linear-gradient(160deg,#6b2c1b,#d1603d)}
-  .hero-media .mb{background:linear-gradient(200deg,#0f4a44,#23897f)}
-  .hero-media .has{padding:0}
-  .hero-media img{width:100%;height:100%;object-fit:cover}
-  .sapo-box{background:#1f2436;color:#e9ecf5}
-  .sapo-box .in{max-width:780px;margin:0 auto;padding:30px 22px 36px;font:500 20px/1.7 var(--sans);text-align:left}
-  .sapo-box .meta{font-size:14px;color:#9aa3bd;margin-top:14px}
+  /* ---------- bìa tối ---------- */
+  .dark{background:#0e0e0e;color:#fff;
+    background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.2px),radial-gradient(ellipse at 50% 30%,transparent 40%,rgba(0,0,0,.6) 100%);
+    background-size:22px 22px,100% 100%}
+  .masthead{display:flex;justify-content:space-between;align-items:center;max-width:1180px;margin:0 auto;padding:22px 24px 14px;border-bottom:1px solid rgba(255,255,255,.18);font:600 11.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+  .cover{max-width:1180px;margin:0 auto;padding:0 24px}
+  .cover-media{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:40px}
+  .cover-media figure{margin:0}
+  .cover-media .frame{aspect-ratio:4/3;width:100%;background:#1b1b1b;border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;text-align:center;font:500 13px/1.5 var(--sans);color:rgba(255,255,255,.45);padding:16px;overflow:hidden}
+  .cover-media .frame.has{padding:0}
+  .cover-media .frame img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.06)}
+  .cover-media figcaption{font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:10px 0 0;margin-top:0;border-left:0;text-align:left}
+  .cover-media .fa figcaption,.cover-media .fb figcaption{color:rgba(255,255,255,.82)}
+  .headline{max-width:1000px;margin:0 auto;padding:64px 0 0;text-align:center}
+  .kicker{display:inline-block;font:600 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+  h1{margin:22px 0 0;font:800 clamp(38px,6.6vw,80px)/1.15 var(--display);letter-spacing:-.035em;color:#fff}
+  h1 .l1{display:block;text-wrap:balance}
+  h1 .bar{display:inline-block;margin-top:14px;padding:.02em .32em .1em;background:var(--a);color:#fff;font-size:1.12em;line-height:1.2;}
+  .sapo{max-width:700px;margin:30px auto 0;font:400 20px/1.65 var(--serif);color:var(--ink-2);text-align:left}
+  .byline{max-width:700px;margin:26px auto 0;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 22px;font:500 13px/1.5 var(--sans);color:var(--muted);text-align:left}
+  .byline b{color:var(--ink);font-weight:700}
+  .sapo-wrap .note{max-width:700px;margin:18px auto 0;text-align:left}
 
   /* ---------- thân bài ---------- */
-  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
-  section{padding:46px 0 10px}
-  .blk{font:12px var(--sans);color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:1px 7px;margin-bottom:14px}
-  h2{font:700 clamp(25px,4vw,34px)/1.25 var(--sans);margin:0 0 22px;padding-left:16px;border-left:6px solid var(--gv);color:var(--gv)}
-  h2.a{border-color:var(--a);color:var(--a)} h2.b{border-color:var(--b);color:var(--b)} h2.n{border-color:var(--ink);color:var(--ink)}
-  h2 small{display:block;font:700 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin-bottom:4px}
-  p{margin:0 0 20px}
-  .note{font-size:15px;line-height:1.6;color:#5a4a00;background:#fffbe6;border:1px dashed #e0c860;border-radius:8px;padding:10px 14px;margin:0 0 20px}
-  .note b{color:#3d3200}
+  .wrap{max-width:700px;margin:0 auto;padding:0 22px}
+  section{padding:70px 0 6px}
+  .blk{font:11px var(--sans);color:var(--muted);margin-bottom:10px}
+  h2{margin:0 0 30px;padding-top:18px;border-top:3px solid var(--ink);font:800 clamp(30px,4.8vw,46px)/1.15 var(--display);letter-spacing:-.03em;color:var(--ink)}
+  h2 small{display:block;font:700 11.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px;color:var(--muted)}
+  section[data-thread="a"] h2{border-top-color:var(--a)} section[data-thread="a"] h2 small{color:var(--a)}
+  section[data-thread="b"] h2{border-top-color:var(--b)} section[data-thread="b"] h2 small{color:var(--b)}
+  p{margin:0 0 22px}
+  .intro p{font-size:21px;line-height:1.62;color:var(--ink-2)}
+  #khoi-1 .intro p::first-letter{float:left;font:800 82px/.82 var(--display);padding:8px 10px 0 0;color:var(--ink)}
+  .ta,.tb{padding-left:18px;border-left:2px solid var(--a)} .tb{border-left-color:var(--b)}
 
-  .intro{background:var(--gv-soft);border-left:5px solid var(--gv);border-radius:0 12px 12px 0;padding:20px 22px;margin:0 0 24px}
-  .intro.a{background:var(--a-soft);border-color:var(--a)} .intro.b{background:var(--b-soft);border-color:var(--b)}
-  .intro p:last-child{margin:0}
-  .ta{border-left:4px solid var(--a);padding-left:16px} .tb{border-left:4px solid var(--b);padding-left:16px}
-
-  .namecard{display:grid;grid-template-columns:200px 1fr;margin:30px 0;border-radius:14px;overflow:hidden;background:linear-gradient(90deg,#2b3a9e,#5c6fe0)}
-  .namecard .face{background:#cfd5f5;display:flex;align-items:center;justify-content:center;font-size:13px;color:#4a55a2;text-align:center;padding:10px;min-height:190px}
+  /* thẻ tên giảng viên */
+  .namecard{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:end;margin:36px 0;padding-bottom:18px;border-bottom:1px solid var(--line)}
+  .namecard .face{aspect-ratio:4/5;background:var(--paper-2);display:flex;align-items:center;justify-content:center;text-align:center;font:500 12.5px/1.5 var(--sans);color:var(--muted);padding:10px;overflow:hidden}
   .namecard .face.has{padding:0}
   .namecard .face img{width:100%;height:100%;object-fit:cover}
-  .namecard .info{color:#fff;padding:26px 24px;display:flex;flex-direction:column;justify-content:center}
-  .namecard .info b{font:700 24px/1.3 var(--sans)} .namecard .info span{font-size:16px;opacity:.92}
+  .namecard .info b{display:block;font:800 30px/1.2 var(--display);letter-spacing:-.025em;color:var(--ink)}
+  .namecard .info span{display:block;margin-top:8px;font:500 14px/1.5 var(--sans);color:var(--muted)}
 
-  .qcard{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:center;background:var(--gv-soft);border-radius:16px;padding:20px;margin:30px 0}
-  .qcard.a{background:var(--a-soft)} .qcard.b{background:var(--b-soft)}
-  .qcard .face{aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#cfd5f5;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;color:#4a55a2;padding:8px}
+  /* trích dẫn lớn */
+  .qcard{display:grid;grid-template-columns:120px 1fr;gap:24px;align-items:start;margin:40px 0;padding:22px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+  .qcard .face{aspect-ratio:4/5;background:var(--paper-2);display:flex;align-items:center;justify-content:center;text-align:center;font:500 11px/1.4 var(--sans);color:var(--muted);padding:6px;overflow:hidden}
   .qcard .face.has{padding:0}
+  .qcard.noface,.namecard.noface{grid-template-columns:1fr}
   .qcard .face img{width:100%;height:100%;object-fit:cover}
-  .qcard.a .face{background:#2a2a2a;color:#bbb}
-  .qcard.b .face{background:#bfe3dd;color:#1d6a62}
-  .qcard .mark{font:700 54px/0.6 var(--serif);color:var(--gv);display:block;height:26px}
+  .qcard.a .face{background:#161616;color:#8a8a8a}
+  .qcard .mark{display:block;font:italic 800 76px/.6 var(--accent);font-stretch:62.5%;color:var(--ink);height:30px}
   .qcard.a .mark{color:var(--a)} .qcard.b .mark{color:var(--b)}
-  .qcard q{quotes:none;display:block;font:italic 600 21px/1.55 var(--serif);border-left:3px solid currentColor;padding-left:14px}
-  .qcard .who{font-size:14px;color:var(--muted);margin-top:12px}
+  .qcard q{quotes:none;display:block;font:italic 600 24px/1.5 var(--serif);color:var(--ink)}
+  .qcard .who{font:600 12px/1.5 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:16px}
 
-  /* ảnh, video: ô giữ chỗ tự thay bằng file thật khi có */
-  figure{margin:30px 0}
-  .media{position:relative;border-radius:12px;overflow:hidden;background:#15171d;color:#aab;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;padding:20px;aspect-ratio:16/9}
-  .media.v916{aspect-ratio:9/16;max-width:330px;margin:0 auto}
-  .media.r32{aspect-ratio:3/2}
-  .media.light{background:var(--soft);border:1px dashed #c5ccda;color:var(--muted)}
-  .media.has{padding:0;background:#000;border:0}
+  /* ảnh, video */
+  figure{margin:36px 0}
+  .media{position:relative;overflow:hidden;background:var(--paper-2);color:var(--muted);display:flex;align-items:center;justify-content:center;text-align:center;font:500 13px/1.5 var(--sans);padding:20px;aspect-ratio:16/9}
+  .media.dark{background:#0e0e0e;color:#8a8a8a}
+  .media.has{padding:0;background:#000}
+  /* phác thảo tạm (chỉ ở bản nháp) */
+  .sk{position:relative;padding:0!important;background-color:#f8f5ec!important;background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important;border:1px dashed #b9b2a2}
+  .sk-cap{position:absolute;left:0;bottom:0;max-width:100%;background:rgba(14,14,14,.82);color:#f2d95c;font:600 11px/1.35 var(--sans);padding:4px 7px;text-align:left}
+  .face.sk .sk-cap{font-size:9.5px;padding:3px 5px}
+  .media.sk .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;color:#0e0e0e;background:rgba(248,245,236,.75)}
   .media.has img,.media.has video{width:100%;height:100%;object-fit:cover}
   .media.has video{object-fit:contain}
-  .play{width:62px;height:62px;border-radius:50%;border:2px solid #fff;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
-  .play:after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
-  .reenact{position:absolute;top:12px;left:12px;z-index:2;background:var(--a);color:#fff;font:700 12px var(--sans);padding:5px 9px;border-radius:4px;letter-spacing:.05em;pointer-events:none}
-  figcaption,.cap{font-size:14px;color:var(--muted);text-align:center;margin-top:10px;font-style:italic;line-height:1.5}
-  .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .pair .media{aspect-ratio:9/16;max-height:520px}
+  .play{width:54px;height:54px;border:1.5px solid currentColor;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+  .play:after{content:"";border-left:15px solid currentColor;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+  .reenact{position:absolute;top:0;left:0;z-index:2;background:var(--a);color:#fff;font:600 11px/1 var(--sans);letter-spacing:.14em;padding:8px 10px;pointer-events:none}
+  figcaption{font:400 14px/1.55 var(--sans);color:var(--muted);margin-top:10px;padding-left:10px;border-left:2px solid var(--line)}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .pair .media{aspect-ratio:9/16;max-height:540px}
 
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:26px 0}
-  .stat{background:var(--gv-soft);border-radius:14px;padding:22px}
-  .stat b{display:block;font:800 46px/1 var(--sans);color:var(--gv);opacity:0;transform:translateY(10px);transition:.6s}
-  .stat.show b{opacity:1;transform:none}
-  .stat small{display:block;color:var(--muted);font-size:14px;line-height:1.5;margin-top:10px}
-  .src{font-size:14px;color:var(--muted)}
+  /* số liệu */
+  .stats{display:grid;grid-template-columns:1fr 1fr;margin:34px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+  .stat{padding:20px 22px 22px 0}
+  .stat + .stat{padding-left:22px;border-left:1px solid var(--line)}
+  .stat b{display:block;font:800 clamp(56px,9vw,84px)/1 var(--display);letter-spacing:-.045em;color:var(--ink)}
+  .stat.key b{color:var(--a)}
+  .stat small{display:block;margin-top:12px;font:400 15px/1.55 var(--sans);color:var(--ink-2)}
+  .src{font:400 13.5px/1.6 var(--sans);color:var(--muted)}
 
-  .split{display:grid;grid-template-columns:1fr 1fr;margin:30px 0;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.08)}
-  .split > div{padding:24px 20px}
-  .split .sa{background:var(--a-soft)} .split .sb{background:var(--b-soft)}
-  .split h3{margin:0 0 14px;font:800 19px var(--sans);text-transform:uppercase;letter-spacing:.04em}
+  /* hai cách dùng */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:36px 0}
+  .split > div{padding:16px 22px 18px 0;border-top:3px solid var(--a)}
+  .split > .sb{padding-left:22px;padding-right:0;border-top-color:var(--b);border-left:1px solid var(--line)}
+  .split h3{margin:0 0 14px;font:600 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase}
   .split .sa h3{color:var(--a)} .split .sb h3{color:var(--b)}
-  .split ol{margin:0;padding-left:20px;font-size:17px}
-  .split li{margin-bottom:10px;opacity:0;transform:translateY(8px);transition:.5s}
-  .split.show li{opacity:1;transform:none}
-  .split .res{margin-top:14px;font-weight:700;font-size:16px}
+  .split ol{margin:0;padding-left:22px;font-size:17px;line-height:1.55}
+  .split li{margin-bottom:10px}
+  .split .res{margin-top:16px;font:700 17px/1.45 var(--sans)}
 
-  .quiz{background:var(--soft);border:2px solid var(--ink);border-radius:16px;padding:24px;margin:26px 0}
-  .quiz h3{margin:0 0 6px;font:800 22px var(--sans)}
-  .timer{font:700 15px var(--sans);color:var(--gv)}
-  .q{margin:22px 0}
-  .q p{font-weight:600;margin-bottom:10px}
+  /* mini-test */
+  .quiz{background:#fffdf8;border:2px solid var(--ink);padding:28px 26px;margin:30px 0}
+  .quiz h3{margin:0 0 16px;font:800 32px/1.15 var(--display);letter-spacing:-.03em}
+  .timer{font:600 14px/1 var(--sans);font-variant-numeric:tabular-nums;color:var(--ink);margin-left:14px}
+  .q{margin:24px 0;padding-top:18px;border-top:1px solid var(--line)}
+  .q p{font:400 19px/1.5 var(--serif);margin-bottom:12px}
   .opts{display:flex;flex-wrap:wrap;gap:8px}
-  .opts button{font:16px var(--sans);padding:9px 15px;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;cursor:pointer}
-  .opts button.sel{border-color:var(--ink);background:var(--ink);color:#fff}
+  .opts button{font:500 15px var(--sans);padding:10px 16px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;border-radius:0}
+  .opts button:hover{background:var(--paper-2)}
+  .opts button.sel{background:var(--ink);color:#fff}
   .opts button.ok{background:var(--b);border-color:var(--b);color:#fff}
-  .opts button.bad{background:var(--a);border-color:var(--a);color:#fff}
-  .btn{font:700 16px var(--sans);padding:12px 22px;border:0;border-radius:99px;background:var(--ink);color:#fff;cursor:pointer}
-  .btn[disabled]{opacity:.35;cursor:default}
-  #result{display:none;margin-top:20px;padding:18px;border-radius:12px;background:#fff}
-  #result .vs{display:flex;gap:12px;margin-top:12px}
-  #result .vs div{flex:1;background:var(--soft);border-radius:10px;padding:12px;text-align:center}
-  #result .vs b{display:block;font:800 30px var(--sans)}
-
-  .policy{font-size:16px;line-height:1.7;background:var(--soft);border-radius:12px;padding:16px 18px;color:#3a3f4b;margin:24px 0}
-  .ending{font:700 clamp(24px,4vw,32px)/1.35 var(--sans);text-align:center;margin:40px 0 20px}
-  .box{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:20px 22px;font-size:16px;line-height:1.65}
-  .box h3{margin:0 0 10px;font:700 17px var(--sans)}
-  .box ul,.box ol{margin:0 0 16px;padding-left:20px}
+  .opts button.bad{background:var(--a);border-color:var(--a);color:#fff;text-decoration:line-through}
+  .btn{font:600 14px var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:14px 22px;border:0;border-radius:0;background:var(--ink);color:#fff;cursor:pointer}
+  .btn[disabled]{opacity:.3;cursor:default}
+  #result{display:none;margin-top:22px;padding-top:18px;border-top:2px solid var(--ink);font-family:var(--sans)}
+  #result > b{font:800 24px/1.3 var(--display);letter-spacing:-.02em}
+  /* đồ hoạ minh hoạ hai khung chat (tự dựng, không phải ảnh chụp màn hình) */
+  .chatpair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .chat{background:#fffdf8;border:1px solid var(--line);border-top:3px solid var(--a);padding:14px 14px 12px;display:flex;flex-direction:column;gap:9px;font:400 14.5px/1.5 var(--sans)}
+  .chat.cb{border-top-color:var(--b)}
+  .chat-h{display:flex;justify-content:space-between;align-items:center;font:700 11.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  .chat.ca .chat-h span{color:var(--a)} .chat.cb .chat-h span{color:var(--b)}
+  .chat-h em{font-style:normal;font-weight:600;letter-spacing:.1em;background:var(--ink);color:#fff;padding:4px 6px}
+  .msg{max-width:88%;padding:8px 11px;border-radius:12px}
+  .msg.me{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:3px}
+  .msg.ai{align-self:flex-start;background:var(--paper-2);color:var(--ink);border-bottom-left-radius:3px}
+  .msg .pic{display:block;margin-bottom:6px;padding:16px 8px;border:1px dashed rgba(255,255,255,.5);text-align:center;font-size:12px;opacity:.85}
+  .msg u{text-decoration-color:var(--a);text-decoration-thickness:2px}
+  .chat-f{margin-top:auto;padding-top:8px;border-top:1px solid var(--line);font:500 13px/1.45 var(--sans);color:var(--muted)}
+  .expl{margin:10px 0 0!important;font:400 14.5px/1.55 var(--sans)!important;color:var(--ink-2);padding-left:10px;border-left:2px solid var(--b)}
+  .policy{margin:34px 0;padding:18px 0 4px;border-top:1px solid var(--ink);font:400 16.5px/1.7 var(--serif);color:var(--ink-2)}
+  .policy::before{content:"Ở cấp chính sách";display:block;font:700 11.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+  .ending{font:800 clamp(26px,4.2vw,38px)/1.3 var(--display);letter-spacing:-.03em;text-align:center;margin:56px auto 30px;max-width:640px}
+  .ending::before{content:"";display:block;width:56px;height:4px;background:var(--a);margin:0 auto 30px}
+  .box{margin-top:30px;padding-top:20px;border-top:2px solid var(--ink);font:400 15px/1.65 var(--sans);color:var(--ink-2)}
+  .box h3{margin:22px 0 10px;font:600 11.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink)}
+  .box h3:first-child{margin-top:0}
+  .box ul,.box ol{margin:0 0 6px;padding-left:20px}
   .box li{margin-bottom:6px}
   .box a{word-break:break-word}
 
-  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+  .reveal{opacity:0;transform:translateY(12px);transition:opacity .8s ease,transform .8s ease}
+  p.reveal{opacity:1;transform:none;transition:none} /* chữ hiện sẵn, chỉ ảnh/khối trượt nhẹ */
   .reveal.show{opacity:1;transform:none}
-  footer{padding:30px 20px 60px;text-align:center;color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin-top:40px}
+  footer{margin-top:70px;background:#0e0e0e;color:#9a9a9a;padding:34px 22px 60px;font:400 13.5px/1.7 var(--sans);text-align:center}
+  footer .ph{color:var(--ph-ink)}
 
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    .reveal,.stat b,.split li{opacity:1!important;transform:none!important;transition:none!important}
+    .reveal{opacity:1!important;transform:none!important;transition:none!important}
   }
   @media (max-width:640px){
     body{font-size:17.5px}
-    .hero{padding-top:44px}
-    .hero-media{aspect-ratio:4/3;border-radius:10px 10px 0 0}
-    .sapo-box .in{font-size:17.5px}
-    .namecard{grid-template-columns:1fr}
-    .namecard .face{min-height:220px}
-    .qcard{grid-template-columns:96px 1fr;gap:14px;padding:16px}
-    .qcard q{font-size:18px}
+    .masthead{padding:16px 18px 12px;font-size:10px;letter-spacing:.12em}
+    .cover{padding:0}
+    .cover-media{margin-top:30px;gap:3px}
+    .cover-media .frame{aspect-ratio:3/4}
+    .cover-media figcaption{padding:8px 12px 0;font-size:10px}
+    .headline{padding:34px 20px 0}
+    .sapo{font-size:18.5px}
+    .byline{font-size:12.5px}
+    section{padding-top:54px}
+    .intro p{font-size:19px}
+    .namecard{grid-template-columns:120px 1fr;gap:16px}
+    .namecard .info b{font-size:24px}
+    .qcard{grid-template-columns:76px 1fr;gap:16px}
+    .qcard q{font-size:21px}
+    .stats{grid-template-columns:1fr}
+    .stat + .stat{padding-left:0;border-left:0;border-top:1px solid var(--line)}
     .split{grid-template-columns:1fr}
-    .stat b{font-size:40px}
-    #result .vs{flex-direction:column}
+    .chatpair{grid-template-columns:1fr}
+    .split > .sb{padding-left:0;border-left:0;margin-top:22px}
+    .quiz{padding:22px 18px}
+    #result .vs{grid-template-columns:1fr}
+    #result .vs div + div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
   }
+  /* chống chữ mồ côi: dòng cuối không còn một chữ */
+  p,li,q,figcaption,.sapo,.who,.note,.policy,.res,.chat-f{text-wrap:pretty}
+  h1,h2,h3,.split h3{text-wrap:balance}
+
+  /* ================= GIAO DIỆN TỐI ĐIỆN ẢNH (17/12) ================= */
+  :root{--paper:#0b0b0b;--paper-2:#1a1a1a;--ink:#ece8e1;--ink-2:#cfcac2;--muted:#8d8880;--line:#2c2c2c;--b:#38b56c;--a-t:#ff4a50}
+  body{background:#0b0b0b;color:var(--ink-2)}
+  ::selection{background:#5a0a0e}
+  .sapo{color:var(--ink-2)}
+  section{padding:90px 0 6px}
+  /* trang mở chương */
+  .chap{margin:0 0 34px}
+  .hero{position:relative;width:100vw;margin:0 0 0 calc(50% - 50vw);height:min(86vh,52vw);background:#000;overflow:hidden}
+  .hero-img{position:absolute;inset:0}
+  .hero-img img{width:100%;height:100%;object-fit:cover;filter:grayscale(.85) contrast(1.08) brightness(.9)}
+  .hero-img[data-img="H1"] img{object-position:30% 30%} .hero-img[data-img="P12"] img{object-position:50% 0%} .hero-img[data-img="H6"] img{object-position:62% 40%}
+  .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,11,0) 35%,rgba(11,11,11,.55) 70%,#0b0b0b 99%);pointer-events:none}
+  .hero figcaption{position:absolute;right:20px;top:16px;z-index:2;margin:0;padding:0;border:0;font:500 12px/1.4 var(--sans);color:rgba(255,255,255,.7);text-shadow:0 1px 6px #000}
+  .chap:has(.hero-img.has) .chap-t{position:relative;z-index:3;margin-top:-210px}
+  .chap .num{display:block;font:900 clamp(72px,11vw,128px)/.9 var(--display);letter-spacing:-.05em;color:var(--a-t);margin-bottom:10px}
+  section[data-thread="a"] .num{color:var(--a-t)} section[data-thread="b"] .num{color:var(--b)}
+  h2{border-top:0;padding-top:0;margin:0;font:800 clamp(34px,5.6vw,60px)/1.08 var(--display);letter-spacing:-.035em;color:#fff}
+  /* màu chữ nhấn sáng hơn trên nền tối */
+  .stat.key b,.split .sa h3,.chat.ca .chat-h span,.qcard.a .mark{color:var(--a-t)}
+  .stats{border-top-color:var(--ink)}
+  .qcard{border-top-color:var(--ink)}
+  .qcard q{color:#fff;font-size:26px}
+  .namecard .info b{color:#fff}
+  .intro p{color:var(--ink)}
+  .policy{border-top-color:var(--ink)}
+  .ending{color:#fff}
+  .box{border-top-color:var(--ink)}
+  .box h3{color:var(--ink)}
+  figcaption{border-left-color:#3a3a3a}
+  /* hai khung chat */
+  .chat{background:#141414}
+  .msg.me{color:#0e0e0e}
+  .msg .pic{border-color:rgba(0,0,0,.35)}
+  .chat-h em{color:#0e0e0e}
+  /* mini-test: thẻ sáng cho dễ đọc */
+  .quiz{--ink:#0e0e0e;--ink-2:#2e2e2e;--muted:#666;--line:#d2d2ce;--paper-2:#e3e3e0;--b:#1d7f45;background:#f3efe7;color:#0e0e0e;border-color:#f3efe7}
+  .quiz h3{color:#0e0e0e}
+  @media (max-width:640px){
+    .hero{height:62vh}
+    .chap:has(.hero-img.has) .chap-t{margin-top:-150px}
+    .qcard q{font-size:22px}
+  }
+  /* BÌA TO THEO MÀN HÌNH (17/12): bìa lớn ngang với ảnh mở chương */
+  @media (min-width:1100px){
+    .masthead{max-width:none;margin:0 4vw;padding:1.4vw 0 1vw;font-size:max(11.5px,.72vw)}
+    .cover{max-width:none;padding:0 4vw}
+    .cover .kicker{font-size:max(12px,.85vw)}
+    h1{font-size:max(80px,6.4vw);margin-top:1.6vw}
+    h1 .bar{margin-top:.9vw}
+    .cover-media{max-width:78vw;margin:3.2vw auto 0;gap:6px}
+    .cover-media figcaption{font-size:max(11px,.7vw);padding-top:.8vw}
+    .sapo{max-width:max(700px,44vw);font-size:max(20px,1.38vw);margin-top:3vw}
+    .byline{max-width:max(700px,44vw);font-size:max(13px,.82vw)}
+    .cover .headline{max-width:none}
+    .chap-t{width:max(700px,52vw);margin-left:calc(50% - max(350px,26vw))}
+    .num{font-size:max(128px,8.6vw)}
+    .chap-t h2{font-size:max(60px,4.3vw)}
+    .chap:has(.hero-img.has) .chap-t{margin-top:calc(-1 * max(210px,14vw))}
+  }
+  /* TÍT CHƯƠNG NẰM TRONG ĐÁY ẢNH, CHỮ LUÔN BẮT ĐẦU DƯỚI ẢNH (17/12) */
+  .chap:has(.hero-img.has){display:grid}
+  .chap:has(.hero-img.has)>.hero,.chap:has(.hero-img.has)>.chap-t{grid-area:1/1}
+  .chap:has(.hero-img.has)>.chap-t{margin-top:0!important;align-self:end;padding-bottom:clamp(6px,1.2vw,26px)}
+  .chap:has(.hero-img.has){margin-bottom:clamp(30px,2.6vw,56px)}
+  .split > div{display:flex;flex-direction:column}
+  .split .res{margin-top:auto;padding-top:16px}
+  /* SỬA LỆCH ẢNH MỞ CHƯƠNG (17/12): cả header tràn màn hình, ảnh nằm trọn trong header */
+  .chap:has(.hero-img.has){width:100vw;margin-left:calc(50% - 50vw)}
+  .chap:has(.hero-img.has)>.hero{width:100%;margin:0}
+  .chap:has(.hero-img.has)>.chap-t{justify-self:center;width:min(calc(100% - 44px),656px);margin-left:0!important}
+  @media (min-width:1100px){.chap:has(.hero-img.has)>.chap-t{width:max(656px,52vw)}}
+  #thread{font:700 14px/1.2 var(--sans);letter-spacing:.02em;text-transform:none;padding:10px 16px;max-width:calc(100vw - 20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  @media (max-width:640px){#thread{font-size:12.5px;padding:8px 12px}}
+  /* MỤC LỤC (17/12) */
+  .toc{margin:56px 0 10px}
+  .toc details{background:#161413;border:1px solid #3a2a22;border-radius:18px;padding:22px 26px 10px}
+  .toc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;font:700 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--a-t);padding-bottom:12px}
+  .toc summary::-webkit-details-marker{display:none}
+  .toc summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid var(--a-t);border-bottom:2px solid var(--a-t);transform:rotate(-135deg);transition:transform .2s}
+  .toc details:not([open]) summary::after{transform:rotate(45deg)}
+  .toc details:not([open]) summary{padding-bottom:12px}
+  .toc-ic{width:13px;height:9px;border-top:2px solid var(--a-t);border-bottom:2px solid var(--a-t);position:relative}
+  .toc-ic::after{content:"";position:absolute;left:0;right:3px;top:1.5px;border-top:2px solid var(--a-t)}
+  .toc ol{list-style:none;margin:0;padding:0}
+  .toc li{margin:0}
+  .toc a{display:flex;gap:16px;align-items:baseline;padding:9px 0;color:var(--ink);text-decoration:none;font:600 17px/1.35 var(--sans);border-top:1px solid rgba(255,255,255,.05)}
+  .toc li:first-child a{border-top:0}
+  .toc a span{flex:0 0 22px;font:600 11px/1 ui-monospace,Consolas,monospace;color:var(--a-t);transform:translateY(-4px)}
+  .toc a:hover{color:#fff}.toc a:hover span{color:#fff}
+  html{scroll-behavior:smooth} section[id]{scroll-margin-top:50px}
+  @media (max-width:640px){.toc details{padding:18px 18px 8px}.toc a{font-size:15.5px}}
+  /* BIỂU ĐỒ CÔNG CỤ + HỘP THỰC HÀNH (17/12) */
+  .bars{margin:30px 0 26px;padding:18px 0 6px;border-top:1px solid var(--line)}
+  .bars-h{margin:0 0 14px;padding:0;border:0;font:700 13px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+  .bars-h small{text-transform:none;letter-spacing:0;font-weight:500;color:var(--muted)}
+  .bar-r{display:grid;grid-template-columns:140px 1fr 56px;align-items:center;gap:12px;margin:9px 0;font:500 14.5px/1.2 var(--sans);color:var(--ink-2)}
+  .bt{height:12px;background:#1d1d1d}
+  .bt i{display:block;height:100%;background:#6b6862}
+  .bt i.hl{background:var(--a-t)}
+  .bv{text-align:right;font-weight:700;color:var(--ink)}
+  .tips{margin:40px 0 10px;padding:24px 26px 18px;background:#141414;border:1px solid var(--line);border-top:3px solid var(--b)}
+  .tips h3{margin:0 0 8px;font:800 22px/1.25 var(--display);color:#fff}
+  .tips h4{margin:22px 0 8px;font:700 13px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--b)}
+  .tips-l{margin:0 0 14px;font:400 15.5px/1.6 var(--sans);color:var(--ink-2)}
+  .tips ol,.tips ul{margin:0;padding-left:20px;font:400 16px/1.6 var(--serif);color:var(--ink-2)}
+  .tips li{margin:8px 0}.tips li b{color:var(--ink);font-family:var(--sans)}
+  .tips-f{margin:16px 0 0;font:400 12.5px/1.5 var(--sans);color:var(--muted)}
+  @media (max-width:640px){.bar-r{grid-template-columns:104px 1fr 48px;font-size:13px}.tips{padding:20px 18px 14px}}
+  @media (max-width:640px){.masthead span:first-child{display:none}.masthead{justify-content:center;text-align:center;line-height:1.5}}
+  .bars-src{margin:14px 0 0;font:400 12.5px/1.55 var(--sans);color:var(--muted)}
+  .bars-src a{color:var(--ink-2)}
+  .tips h3{margin-bottom:16px}
 </style>
 </head>
 <body>
 <div id="progress"></div>
 <div id="thread" aria-hidden="true"></div>
-<div class="draftbar">BẢN NHÁP · còn <b id="phcount">…</b> <i>ô vàng</i> chờ điền sau phỏng vấn · khung chấm vàng = ghi chú biên tập, tự ẩn khi hết ô vàng</div>
 
 <!-- ================= KHỐI 0: BÌA ================= -->
-<header class="hero">
-  <span class="pill">AI TRONG LỚP HỌC</span>
-  <h1><span class="tier1">Cùng một con AI,</span><span class="tier2">hai sinh viên,</span><span class="tier3">hai kết quả</span></h1>
-  <div class="hero-media">
-    <div class="ma" data-img="P1" data-alt="Tay cầm điện thoại chụp một trang bài tập tiếng Anh"><span>Ảnh P1 · điện thoại chụp đề bài</span></div>
-    <div class="mb" data-img="P2" data-alt="Sinh viên nói tiếng Anh vào điện thoại"><span>Ảnh P2 · sinh viên nói vào điện thoại</span></div>
+<div class="dark">
+<div class="masthead"><span>E-magazine</span><span>Bài tập cá nhân - Viết cho Truyền thông Đa phương tiện</span></div>
+<header class="cover">
+  <div class="headline">
+    <h1><span class="l1">Cùng ứng dụng&nbsp;AI, hai sinh&nbsp;viên,</span> <span class="bar acc">hai cách dùng</span></h1>
+  </div>
+  <div class="cover-media">
+    <figure class="fa">
+      <div class="frame" data-img="P1" data-alt="Lê Đức Huy ngồi làm bài ở bàn học buổi tối">Ảnh P1 · Huy ở bàn học</div>
+      <figcaption>Lê Đức Huy</figcaption>
+    </figure>
+    <figure class="fb">
+      <div class="frame" data-img="P2" data-alt="Nguyễn Gia Bảo đeo tai nghe, ngồi làm bài ở bàn học">Ảnh P2 · Bảo ở bàn học</div>
+      <figcaption>Nguyễn Gia Bảo</figcaption>
+    </figure>
   </div>
 </header>
-<div class="sapo-box"><div class="in">
-  <!-- SAPO PHƯƠNG ÁN 1: chỉ giữ nếu giảng viên thật sự kể lại cảnh "bài về nhà đúng, trên lớp im lặng" (câu GV1) -->
-  Bài tập về nhà nộp lên gần như không có lỗi. Nhưng chỉ cần một câu hỏi bằng tiếng Anh trên lớp, cả phòng lặng đi. Ở lớp tiếng Anh cơ bản, cùng một ứng dụng AI trên điện thoại, có sinh viên dùng để chép bài, có người dùng để tập nói. Bài viết đi theo hai sinh viên như vậy và giảng viên dạy họ.
+<div style="height:56px"></div>
+</div>
+<div class="sapo-wrap" style="padding:0 22px">
+  <!-- SAPO PHƯƠNG ÁN 1: dựa trên lời kể của cô Hằng (câu GV1, video 0119) -->
+  <p class="sapo">Bài tập về nhà nộp lên gần như không có lỗi. Nhưng khi được gọi lên bảng làm lại chính bài ấy, nhiều sinh viên không làm nổi. Cùng dùng AI, có sinh viên chụp đề để lấy đáp án, có người nhờ AI ra câu hỏi để tự luyện từ vựng. Bài viết đi theo hai sinh viên ở hai học viện tại Hà Nội và một giảng viên tiếng Anh.</p>
   <!-- SAPO PHƯƠNG ÁN 2 (nếu giảng viên không kể cảnh đó):
-  Chỉ mất vài chục giây để một ứng dụng AI giải xong một bài tập tiếng Anh. Cũng công cụ ấy, có sinh viên dùng để luyện nói mỗi tối. Ở lớp tiếng Anh cơ bản, khác biệt giữa hai cách dùng chỉ lộ ra vào lúc không ai còn điện thoại trong tay.
+  <p class="sapo">Chụp một tấm ảnh đề bài, ứng dụng AI trả về đáp án. Cũng công cụ ấy, có sinh viên nhờ ra câu hỏi để tự luyện từ vựng. Khác biệt giữa hai cách dùng chỉ lộ ra vào lúc không ai còn điện thoại trong tay.</p>
   -->
-  <div class="meta">Bài và video: <span class="ph">[Tên tác giả]</span> · Đọc trong khoảng 9 phút</div>
-  <div class="note ed" style="margin-top:14px"><b>Ghi chú:</b> đang dùng sapo phương án 1. Nếu giảng viên không kể cảnh "bài về nhà đúng, trên lớp im lặng" (câu GV1), đổi sang phương án 2 (để sẵn trong mã nguồn, ngay trên dòng này).</div>
-</div></div>
+  <div class="byline"><span>Bài và video: <b>Trần Ngọc Đức</b></span><span>Đọc khoảng 8 phút</span><span>Kèm bài kiểm tra 5 câu</span></div>
+  </div>
 
 <main class="wrap">
+<nav class="toc" aria-label="Mục lục"><details open><summary><span class="toc-ic" aria-hidden="true"></span>Mục lục</summary><ol><li><a href="#khoi-1"><span>01</span>Lên bảng thì không làm nổi</a></li><li><a href="#khoi-2"><span>02</span>Gần như ai cũng dùng, ít ai được chỉ cách dùng</a></li><li><a href="#khoi-3"><span>03</span>Chụp đề, chép đáp án</a></li><li><a href="#khoi-4"><span>04</span>Khi bị hỏi lại trên lớp</a></li><li><a href="#thu-tu-lam"><span>05</span>Năm câu, không dùng AI</a></li><li><a href="#khoi-6"><span>06</span>Nhờ AI ra đề cho mình</a></li><li><a href="#khoi-7"><span>07</span>Cùng công cụ, khác cách dùng</a></li><li><a href="#khoi-8"><span>08</span>Vấn đáp và viết tay</a></li><li><a href="#khoi-9"><span>09</span>Nếu được chọn lại</a></li></ol></details></nav>
 
 <!-- ================= KHỐI 1 ================= -->
-<section data-thread="gv" id="khoi-1">
-  <div class="blk ed">Khối 1</div>
-  <h2><small>Phần 1</small>Lớp học im lặng</h2>
-  <div class="intro reveal"><p>Tiếng Anh cơ bản là môn chung mà sinh viên không chuyên ngữ phải học trong những năm đầu đại học. Nội dung không có gì xa lạ: thì hiện tại, thì quá khứ, câu so sánh, câu bị động. Phần lớn đã từng học ở phổ thông.</p></div>
-  <p class="reveal">Với <span class="ph">[cô/thầy + tên, hoặc "một giảng viên"]</span>, người dạy tiếng Anh cơ bản tại <span class="ph">[trường]</span> đã <span class="ph">[số]</span> năm, có một cảnh gần đây lặp lại nhiều lần.</p>
-  <div class="namecard reveal">
-    <div class="face" data-img="P3" data-alt="Chân dung giảng viên tiếng Anh cơ bản">Ảnh P3 · chân dung giảng viên</div>
-    <div class="info"><b><span class="ph">[Họ tên giảng viên]</span></b><span>Giảng viên tiếng Anh cơ bản<span class="ph">[, tên trường nếu đồng ý]</span></span></div>
+<section data-thread="gv" id="khoi-1" data-tag="Bài ở nhà, bài trên bảng">
+  <header class="chap">
+    <figure class="hero"><div class="hero-img" data-img="H1" data-alt="ThS. Trần Thu Hằng trong buổi phỏng vấn, tháng 12/2026"></div></figure>
+    <div class="chap-t"><span class="num">01</span><h2>Lên bảng thì không làm nổi</h2></div>
+  </header>
+  
+    
+  <div class="intro reveal"><p>Buổi học ThS. Trần Thu Hằng, giảng viên tiếng Anh, nhớ nhất là một giờ ngữ pháp về thì hiện tại hoàn thành.</p></div>
+  <div class="qcard noface reveal">
+    <div><span class="mark">“</span><q>Bài tập làm rất tốt. Tuy nhiên khi gọi lên bảng để chỉ cần nhắc lại bài tập đó thôi là cũng rất nhiều trường hợp không làm nổi.</q><div class="who">ThS. Trần Thu Hằng, giảng viên tiếng Anh</div></div>
   </div>
-  <div class="qcard reveal">
-    <div class="face" data-img="P4" data-alt="Giảng viên đang nói">Ảnh P4 · giảng viên, cận</div>
-    <div><span class="mark">“</span><q><span class="ph">[TRÍCH GV1: giảng viên mô tả khoảnh khắc trên lớp]</span></q><div class="who"><span class="ph">[Tên]</span>, giảng viên tiếng Anh cơ bản</div></div>
-  </div>
-  <p class="reveal">Bài làm ở nhà tốt hơn câu trả lời trên lớp thì từ trước đã có. Bây giờ khác ở chỗ một ứng dụng trên điện thoại có thể giải gần như mọi bài tập trong vài giây.</p>
+  <p class="reveal">Ngạc nhiên, cô kiểm tra lại bằng cách hỏi vấn đáp trực tiếp trên lớp và thấy sinh viên “hầu như là không nắm được gì cả”. Tìm hiểu lại, cô mới biết các bạn đã “sử dụng các công cụ hiện đại hiện nay để nhờ làm bài giúp”.</p>
   <figure class="reveal">
-    <div class="media" data-video="M4a"><div><div class="play"></div>Video M4a · giảng viên kể về lớp học (25–35 giây)</div></div>
+    <div class="media dark" data-video="M4a" data-poster="T4a"><div><div class="play"></div>Video M4a · cô Hằng kể về buổi học</div></div>
+    <figcaption>Cô Hằng kể về giờ ngữ pháp mà sinh viên không làm lại được bài tập đã nộp.</figcaption>
   </figure>
-  <div class="note ed"><b>Nhánh:</b> nếu giảng viên không kể được khoảnh khắc cụ thể, bỏ đoạn "Với cô/thầy…" và thẻ trích ở trên, đưa đoạn thử nghiệm của tác giả (Khối 3) lên đây.</div>
-</section>
+  <p class="reveal">Cô Hằng đứng lớp tiếng Anh từ năm 1992, dạy tại Trường Đại học Kinh doanh và Công nghệ Hà Nội từ năm 2012. Cô dạy học phần Tiếng Anh cơ sở, học phần chung cho sinh viên năm hai, năm ba của nhiều ngành, mỗi lớp khoảng 20 đến 25 người. Nội dung không có gì xa lạ: thì hiện tại, thì quá khứ, câu so sánh, câu bị động, phần lớn đã học từ phổ thông. Theo cô, cảnh bài nộp thì tốt mà lên bảng không làm được đã lặp lại nhiều lần.</p>
+  <div class="namecard reveal">
+    <div class="face" data-img="P3" data-alt="Chân dung giảng viên tiếng Anh">Ảnh P3 · chân dung giảng viên</div>
+    <div class="info"><b>ThS. Trần Thu Hằng</b><span>Giảng viên tiếng Anh, Trường Đại học Kinh doanh và Công nghệ Hà Nội</span></div>
+  </div>
+  
+  <p class="reveal">Bài làm ở nhà tốt hơn câu trả lời trên lớp thì từ trước đã có. Bây giờ khác ở chỗ chỉ cần chụp ảnh đề bài, một ứng dụng trên điện thoại đã đưa ra đáp án.</p>
+  </section>
 
 <!-- ================= KHỐI 2 ================= -->
-<section data-thread="gv" id="khoi-2">
-  <div class="blk ed">Khối 2</div>
-  <h2><small>Phần 2</small>AI đã ngồi sẵn trong lớp</h2>
-  <p class="reveal">Một khảo sát 500 sinh viên ở 10 trường đại học tại Hà Nội, đăng trên Tạp chí Quản lý nhà nước tháng 5/2025, cho thấy gần như ai cũng đã dùng AI. Nhưng rất ít người từng được chỉ cách dùng.</p>
-  <div class="stats">
-    <div class="stat"><b data-count="98.9" data-suffix="%">98,9%</b><small>sinh viên được hỏi có dùng AI cho học tập và giải trí. Công cụ phổ biến nhất là ChatGPT.</small></div>
-    <div class="stat"><b data-count="17" data-suffix="%">17%</b><small>cho biết từng được giảng viên hoặc nhà trường hướng dẫn cách dùng AI trong học tập.</small></div>
+<section data-thread="gv" id="khoi-2" data-tag="98,9% sinh viên dùng AI">
+  <header class="chap"><div class="chap-t"><span class="num">02</span><h2>Gần như ai cũng dùng, ít ai được chỉ cách dùng</h2></div></header>
+  <p class="reveal">Huy và Bảo không phải trường hợp hiếm. Tháng 5/2025, Tạp chí Quản lý nhà nước đăng khảo sát của ThS. Tạ Tường Vi (Trường Đại học Lao động - Xã hội) với 500 sinh viên ở 10 trường đại học tại Hà Nội, trong đó có Đại học Kinh tế Quốc dân, Đại học Ngoại thương và Đại học Hà Nội, về việc dùng trí tuệ nhân tạo.</p>
+  <div class="stats reveal">
+    <div class="stat"><b>98,9%</b><small>sinh viên được hỏi có dùng AI cho học tập và giải trí.</small></div>
+    <div class="stat key"><b>17%</b><small>cho biết từng được giảng viên hoặc nhà trường hướng dẫn cách dùng AI trong học tập.</small></div>
   </div>
+  <figure class="bars reveal"><figcaption class="bars-h">Công cụ AI sinh viên từng dùng <small>(chọn được nhiều công cụ)</small></figcaption><div class="bar-r"><span class="bl">ChatGPT</span><span class="bt"><i style="width:96.9%"></i></span><span class="bv">96,9%</span></div><div class="bar-r"><span class="bl">Gemini</span><span class="bt"><i style="width:66.4%" class=hl></i></span><span class="bv">66,4%</span></div><div class="bar-r"><span class="bl">AI dịch thuật</span><span class="bt"><i style="width:52.7%"></i></span><span class="bv">52,7%</span></div><div class="bar-r"><span class="bl">AI tạo ảnh, video</span><span class="bt"><i style="width:35.1%"></i></span><span class="bv">35,1%</span></div><div class="bar-r"><span class="bl">DeepSeek</span><span class="bt"><i style="width:29.0%"></i></span><span class="bv">29,0%</span></div><div class="bar-r"><span class="bl">Grammarly</span><span class="bt"><i style="width:23.7%"></i></span><span class="bv">23,7%</span></div><p class="bars-src">Câu hỏi nhiều lựa chọn: “Bạn đã từng sử dụng công cụ AI nào sau đây?”. 22,9% chọn các công cụ khác. Nguồn: Tạ Tường Vi, <a href="https://www.quanlynhanuoc.vn/2025/05/27/sinh-vien-viet-nam-voi-viec-su-dung-tri-tue-nhan-tao-thuc-trang-nhan-thuc-va-dinh-huong/" target="_blank" rel="noopener">Tạp chí Quản lý nhà nước</a>, 27/05/2025.</p></figure>
+  <p class="reveal">Gemini, công cụ cả Huy và Bảo cùng dùng, đứng thứ hai với 66,4%. Hỏi AI đóng vai trò gì trong việc học, 84% sinh viên trả lời là công cụ hỗ trợ, 14% thừa nhận AI vừa hỗ trợ vừa thay mình suy nghĩ, 2% nói AI thay hẳn phần tư duy. 77% cho biết có kiểm tra lại thông tin AI đưa ra.</p>
+  <p class="reveal">Nhưng chỉ 17% từng được hướng dẫn, trong khi 88,5% cho rằng kỹ năng dùng AI nên được dạy như một phần của chương trình học. Theo tác giả khảo sát, việc dùng AI của sinh viên “gần như là tự phát”, giống như Bảo tự mò từ đầu.</p>
   <p class="reveal">Khi được hỏi để AI viết bài thay có phải là thiếu trung thực hay không, 22,1% trả lời chắc chắn có, 19,1% cho rằng không có gì sai, còn quá nửa chọn "tuỳ tình huống".</p>
   <p class="src reveal">Nguồn: <a href="https://www.quanlynhanuoc.vn/2025/05/27/sinh-vien-viet-nam-voi-viec-su-dung-tri-tue-nhan-tao-thuc-trang-nhan-thuc-va-dinh-huong/" target="_blank" rel="noopener">Sinh viên Việt Nam với việc sử dụng trí tuệ nhân tạo: thực trạng, nhận thức và định hướng</a>, Tạp chí Quản lý nhà nước, 27/05/2025.</p>
-  <p class="reveal">Các con số này cho biết bao nhiêu sinh viên dùng AI, nhưng không cho biết họ dùng nó để làm gì.</p>
-  <p class="reveal">Trong các lớp mình đang dạy, <span class="ph">[giảng viên]</span> ước chừng <span class="ph">[TRÍCH/SỐ GV3: tỉ lệ bài có dấu hiệu nhờ AI làm hộ]</span>. Đây là quan sát của một người đứng lớp, không phải số liệu thống kê.</p>
-  <div class="note ed"><b>Nhánh:</b> giảng viên không muốn ước lượng → xoá đoạn ngay trên.</div>
+  <p class="reveal">Các con số cho biết gần như ai cũng dùng AI. Chúng không cho thấy một buổi tối làm bài diễn ra thế nào, và vì sao bài nộp tốt mà lên bảng lại không làm được.</p>
 </section>
 
 <!-- ================= KHỐI 3: MẠCH A ================= -->
-<section data-thread="a" id="khoi-3">
-  <div class="blk ed">Khối 3</div>
-  <h2 class="a"><small>Mạch 1</small>Chụp, dịch, nộp</h2>
-  <div class="intro a reveal"><p><span class="ph">[A]</span> (tên đã đổi) là sinh viên năm <span class="ph">[ ]</span>. Theo lời <span class="ph">[A]</span>, một buổi tối làm bài tiếng Anh thường diễn ra thế này: <span class="ph">[TRÍCH A1: A kể quy trình, công cụ, giờ giấc]</span>.</p></div>
+<section data-thread="a" id="khoi-3" data-tag="AI làm thay">
+  <header class="chap">
+    <figure class="hero"><div class="hero-img" data-img="P12" data-alt="Lê Đức Huy cúi viết bài ở bàn học buổi tối, laptop mở bên cạnh"></div></figure>
+    <div class="chap-t"><span class="num">03</span><h2>Chụp đề, chép đáp án</h2></div>
+  </header>
+  <div class="intro reveal"><p>Một buổi tối gần đây, Lê Đức Huy, sinh viên Học viện Tài chính, ngồi vào bàn làm bài tập. Đó là đề một môn chuyên ngành, viết hoàn toàn bằng tiếng Anh. “Mình sẽ đọc qua đề, sau đó mình chụp và sử dụng các công cụ AI, đặc biệt mình hay sử dụng là Gemini… Mình chụp lên và lấy đáp án xuống nên làm bài rất là nhanh”, Huy kể.</p></div>
+  <p class="reveal ta">Nếu tự làm, mỗi đề như vậy Huy ước mất 2 đến 2 tiếng rưỡi. Với AI, có hôm hạn nộp là sáng hôm sau, Huy làm xong 3 đến 4 đề trong khoảng 30 phút.</p>
+  <p class="reveal ta">Huy cho biết đang nhận một vài công việc online. Ngồi lâu với bài tập thì “khá là tốn thời gian”, nên Huy dùng AI để làm cho nhanh và dành thời gian còn lại cho công việc.</p>
   <figure class="reveal">
-    <div class="media v916" data-video="M2"><span class="reenact">CẢNH TÁI HIỆN</span><div><div class="play"></div>Video M2 · tái hiện 30–45 giây (dọc 9:16)</div></div>
-    <figcaption>Cảnh tái hiện dựa trên lời kể của nhân vật A. Người xuất hiện trong video không phải nhân vật.</figcaption>
+    <div class="media" data-img="P6" data-alt="Một đề luyện tập môn chuyên ngành viết bằng tiếng Anh trên bàn học">Ảnh P6 · đề bài của Huy</div>
+    <figcaption>Một đề luyện tập môn chuyên ngành của Huy, viết bằng tiếng Anh.</figcaption>
   </figure>
-  <p class="reveal ta">Lý do, <span class="ph">[A]</span> nói, <span class="ph">[TRÍCH A3: vì sao làm vậy]</span>.</p>
-  <div class="note ed"><b>Nhánh:</b> nếu A có đọc lại đáp án để hiểu (câu A4), thêm: "[A] cho biết mình có đọc lại đáp án. [TRÍCH]. Có điều, hiểu một đáp án đúng chưa có nghĩa là tự viết lại được nó." Nếu A coi tiếng Anh cơ bản là "môn phụ", dẫn bằng lời A, không viết thành nhận định của tác giả.</div>
-  <p class="reveal">Để hiểu vì sao cách làm này dễ thành thói quen, tôi thử làm lại đúng quy trình với một bài tập <span class="ph">[nguồn đề: đề giảng viên cung cấp / bài trong giáo trình]</span>. Tôi mở ứng dụng, chụp đề rồi chờ. Sau <span class="ph">[SỐ]</span> giây, đáp án hiện ra, đúng <span class="ph">[SỐ]/[SỐ]</span> câu. <span class="ph">[Ghi đúng những gì thấy, ví dụ ứng dụng có kèm giải thích hay không]</span>. Từ đầu đến cuối, tôi không cần đọc đề bài lần nào.</p>
-  <figure class="reveal">
-    <div class="pair">
-      <div class="media light" data-img="S1" data-alt="Màn hình lúc chụp đề trong ứng dụng AI, có đồng hồ bấm giờ">Ảnh màn hình S1 · lúc chụp đề</div>
-      <div class="media light" data-img="S2" data-alt="Đáp án ứng dụng AI trả về, vẫn thấy đồng hồ bấm giờ">Ảnh màn hình S2 · đáp án AI trả về</div>
-    </div>
-    <figcaption>Thử nghiệm của tác giả, ngày <span class="ph">[ ]</span>/12/2026.</figcaption>
-  </figure>
-</section>
+  </section>
 
 <!-- ================= KHỐI 4 ================= -->
-<section data-thread="a" id="khoi-4">
-  <div class="blk ed">Khối 4</div>
-  <h2 class="a"><small>Mạch 1</small>Lúc bị gọi lên bảng</h2>
+<section data-thread="a" id="khoi-4" data-tag="Bị hỏi lại trên lớp">
+  <header class="chap"><div class="chap-t"><span class="num">04</span><h2>Khi bị hỏi lại trên lớp</h2></div></header>
   <div class="qcard a reveal">
-    <div class="face" data-img="P5" data-alt="Hình bóng một người ngồi trước bàn học, ngược sáng">Ảnh P5 · hình bóng (A giấu mặt)</div>
-    <div><span class="mark">“</span><q><span class="ph">[TRÍCH A5: A kể lần bị hỏi trên lớp]</span></q><div class="who"><span class="ph">[A]</span>, sinh viên (tên đã đổi)</div></div>
+    <div class="face" data-img="P5" data-alt="Chân dung Lê Đức Huy">Ảnh P5 · chân dung Huy</div>
+    <div><span class="mark">“</span><q>Khi mà giáo viên hỏi thì cũng rất nhiều lần mình đứng lên và không trả lời được, vì thực chất là mình chỉ có chép đáp án và mình không hiểu bài.</q><div class="who">Lê Đức Huy, sinh viên Học viện Tài chính</div></div>
   </div>
-  <p class="reveal">Với giảng viên, những khoảnh khắc như vậy <span class="ph">[TRÍCH GV4, GV5: cách nhận ra một bài không tự làm]</span>.</p>
   <figure class="reveal">
-    <div class="media" data-video="M4c"><div><div class="play"></div>Video M4c (thêm) · giảng viên nói cách nhận ra bài không tự làm</div></div>
+    <div class="media dark" data-video="M5"><div><div class="play"></div>Video M5 · Huy kể lúc bị hỏi trên lớp (32 giây)</div></div>
+    <figcaption>Huy kể về những lần bị hỏi lại trên lớp.</figcaption>
   </figure>
+  <p class="reveal">Với cô Hằng, nhận ra một bài không do sinh viên tự làm là “việc rất là dễ dàng”: “Tất cả những bài nào do sinh viên làm không bao giờ là tròn trịa cả. Bao giờ cũng có lỗi, những cái lỗi mà thường xuyên học sinh mắc phải. Còn nếu như bài của AI làm thì nó hoàn hảo lắm.”</p>
   <figure class="reveal">
-    <div class="media light" data-img="P10" data-alt="Bảng lớp có một câu tiếng Anh đơn giản">Ảnh P10 · bảng có một câu tiếng Anh đơn giản</div>
+    <div class="media" data-img="P10" data-alt="Tay cầm bút đỏ chấm một bài làm viết tay của sinh viên, laptop bên cạnh">Ảnh P10 · giảng viên xem bài kiểm tra ở bàn làm việc</div>
+    <figcaption>Cô Hằng chấm một bài làm viết tay của sinh viên.</figcaption>
   </figure>
-  <p class="reveal">Trên giấy, bài tập về nhà vẫn nộp đúng hạn và vẫn được chấm điểm. Bài đó có phải sinh viên tự nghĩ ra hay không, giảng viên chỉ biết khi hỏi lại trên lớp.</p>
-  <div class="note ed"><b>Ghi chú:</b> video M4c và ảnh P10 là phần thêm. Không có file thì xoá cả thẻ &lt;figure&gt;. Nếu ghi tên giảng viên, không viết A là sinh viên của giảng viên đó.</div>
-</section>
+  <p class="reveal">Trên giấy, bài tập về nhà vẫn nộp đúng hạn và vẫn được chấm điểm. Sinh viên có thật sự hiểu bài hay không, cô Hằng kiểm tra bằng cách hỏi lại trực tiếp trên lớp.</p>
+  </section>
 
 <!-- ================= KHỐI 5: MINI-TEST ================= -->
-<section data-thread="gv" id="thu-tu-lam">
-  <div class="blk ed">Khối 5</div>
-  <h2 class="n"><small>Tương tác</small>Thử tự làm, không AI</h2>
-  <p class="reveal">Đến lượt bạn. Năm câu dưới đây là những cấu trúc cơ bản nhất của chương trình. Bạn làm mà không tra cứu, không dùng AI. Đồng hồ chạy khi bạn bấm nút.</p>
-  <div class="note ed"><b>Ghi chú:</b> 5 câu đang là bản nháp, chờ giảng viên duyệt (câu GV12). Sửa câu hỏi và số giây của AI trong khối CAU_HINH cuối file.</div>
-  <div class="quiz">
-    <h3>5 câu, bao nhiêu giây?</h3>
-    <button class="btn" id="start">Bắt đầu tính giờ</button> <span class="timer" id="timer" aria-live="off"></span>
+<section id="thu-tu-lam" data-tag="Thử tự làm 5 câu">
+  <header class="chap"><div class="chap-t"><span class="num">05</span><h2>Năm câu, không dùng AI</h2></div></header>
+  <p class="reveal">Năm câu dưới đây xoay quanh đúng những phần cô Hằng nhắc tới: thì hiện tại hoàn thành, thì quá khứ, câu so sánh và câu bị động. Bạn làm không tra cứu, không hỏi AI. Đồng hồ bắt đầu chạy khi bạn bấm nút. Chấm xong, mỗi câu có một dòng giải thích.</p>
+    <div class="quiz">
+    <h3>Chọn đáp án đúng</h3>
+    <button class="btn" id="start">Bắt đầu tính giờ</button><span class="timer" id="timer" aria-live="off"></span>
     <div id="qs"></div>
     <button class="btn" id="done" style="display:none" disabled>Chấm điểm</button>
     <div id="result" aria-live="polite"></div>
@@ -308,82 +476,84 @@
 </section>
 
 <!-- ================= KHỐI 6: MẠCH B ================= -->
-<section data-thread="b" id="khoi-6">
-  <div class="blk ed">Khối 6</div>
-  <h2 class="b"><small>Mạch 2</small>Một con AI khác</h2>
-  <div class="intro b reveal"><p>Có những sinh viên dùng đúng những ứng dụng ấy theo thứ tự ngược lại. Họ tự làm trước rồi mới hỏi máy.</p></div>
-  <p class="reveal tb"><span class="ph">[B]</span> là sinh viên năm <span class="ph">[ ]</span> ngành <span class="ph">[ ]</span>. <span class="ph">[TRÍCH B2, B3: B kể cách dùng AI, ví dụ luyện nói bằng giọng, nhờ sửa lỗi, hỏi vì sao]</span>.</p>
+<section data-thread="b" id="khoi-6" data-tag="AI ra đề luyện tập">
+  <header class="chap">
+    <figure class="hero"><div class="hero-img" data-img="H6" data-alt="Nguyễn Gia Bảo đeo tai nghe, vừa nói vừa ra hiệu bên bàn học"></div></figure>
+    <div class="chap-t"><span class="num">06</span><h2>Nhờ AI ra đề cho mình</h2></div>
+  </header>
+  <div class="intro reveal"><p>Cũng dùng Gemini, nhưng Nguyễn Gia Bảo, sinh viên Học viện Ngoại giao, dùng theo một cách khác.</p></div>
+  <p class="reveal tb">Bảo học tiếng Anh từ nhỏ, nhưng đến khi vào đại học mới bắt đầu dùng AI để học, “bởi vì tiếng Anh ở trường mình nó cũng rất là khiếp”. Không ai hướng dẫn, Bảo tự mò rồi dùng chủ yếu bốn công cụ: ChatGPT, Gemini, Perplexity và DeepSeek.</p>
+  <p class="reveal tb">Thay vì hỏi AI đáp án, Bảo nhờ AI ra câu hỏi trắc nghiệm để tự ôn từ vựng. Còn đề bài thì Bảo tự làm, gặp câu khó mới tra Google.</p>
   <figure class="reveal">
-    <div class="media" data-video="M3"><div><div class="play"></div>Video M3 · B luyện nói với AI (60–90 giây)</div></div>
+    <div class="media dark" data-video="M3"><div><div class="play"></div>Video M3 · Bảo kể cách dùng AI để học từ vựng (68 giây)</div></div>
+    <figcaption>Bảo kể về cách học từ vựng với AI và những hôm chụp đề nhờ AI hướng dẫn.</figcaption>
   </figure>
   <div class="qcard b reveal">
-    <div class="face" data-img="P7" data-alt="Chân dung sinh viên B">Ảnh P7 · chân dung B</div>
-    <div><span class="mark">“</span><q><span class="ph">[TRÍCH B1: B nói về khó khăn trước khi dùng AI theo cách này]</span></q><div class="who"><span class="ph">[Tên B]</span>, sinh viên năm <span class="ph">[ ]</span></div></div>
+    <div class="face" data-img="P7" data-alt="Chân dung Nguyễn Gia Bảo">Ảnh P7 · chân dung Bảo</div>
+    <div><span class="mark">“</span><q>Hồi mình ôn thi chuyên vào lớp 10, những cái phần liên quan đến từ vựng nâng cao và mấy cái dạng idiom làm mình cảm thấy rất là khủng hoảng, bởi vì hồi đấy mình không nhớ được một cái idiom nào.</q><div class="who">Nguyễn Gia Bảo, sinh viên Học viện Ngoại giao</div></div>
   </div>
   <figure class="reveal">
-    <div class="media light" data-img="P8" data-alt="Sinh viên B ngồi học với điện thoại và tai nghe">Ảnh P8 · B ngồi học với điện thoại, tai nghe</div>
+    <div class="media" data-img="P8" data-alt="Nguyễn Gia Bảo đeo tai nghe, ngồi học ở bàn với sổ và máy tính">Ảnh P8 · Bảo ngồi học</div>
   </figure>
-  <p class="reveal tb"><span class="ph">[TRÍCH B5: B thấy mình khác gì so với đầu học kỳ]</span></p>
-  <div class="note ed"><b>Nhánh:</b> nếu B <b>không</b> có tiến bộ rõ (câu B5), đổi khung thành "hai cách dùng": "[B] không nói mình đã giỏi lên. Điều thay đổi, theo [B], là [TRÍCH]." Sửa luôn tít tầng 3 ("hai kết quả" → "hai cách dùng") và sapo.</div>
-</section>
+  <p class="reveal tb">Bảo không nói mình giỏi lên bao nhiêu. Điều Bảo thấy khác nhất là cách nhớ từ vựng: “Lúc trước mình học theo cái cách mà nó khá là truyền thống, ví dụ như là ngồi đặt flashcard này hay là dán mấy cái note lên trên tường để học… Nhưng mà mình dùng AI để nó tạo ra mấy cái câu hỏi, để cho nó kiểu tạo quiz để cho mình luyện tập từ vựng.”</p>
+  <p class="reveal tb">Bảo cũng thừa nhận có những hôm làm khác: “Mình chụp đề cho AI làm lúc mình mệt.” Những hôm ấy, Bảo nhờ AI hướng dẫn cách làm và cố không nhìn vào đáp án, dù “những lúc nào quá mệt thì nó cũng thế thôi”.</p>
+  </section>
 
 <!-- ================= KHỐI 7 ================= -->
-<section data-thread="both" id="khoi-7">
-  <div class="blk ed">Khối 7</div>
-  <h2 class="n"><small>Hai mạch gặp nhau</small>Ai làm phần suy nghĩ?</h2>
-  <p class="reveal">Đặt hai câu chuyện cạnh nhau, công cụ gần như giống nhau, chỉ khác thứ tự dùng. <span class="ph">[A]</span> đưa đề cho AI trước, còn việc tự nghĩ thì để sau hoặc bỏ qua. <span class="ph">[B]</span> tự làm trước rồi mới hỏi AI.</p>
-  <div class="split">
-    <div class="sa"><h3>AI làm thay</h3><ol><li>Chụp đề, lấy đáp án rồi chép lại</li><li>Dịch nguyên đoạn văn</li></ol><div class="res" style="color:var(--a)">→ Bài nộp đúng, lên lớp khó làm lại</div></div>
-    <div class="sb"><h3>AI dạy kèm</h3><ol><li>Tự làm trước</li><li>Nhờ AI chỉ ra lỗi sai</li><li>Hỏi “vì sao chỗ này dùng thì quá khứ?”</li><li>Luyện nói, nhờ AI sửa câu</li></ol><div class="res" style="color:var(--b)">→ Bài còn lỗi, nhưng tự làm lại được</div></div>
+<section data-thread="both" id="khoi-7" data-tag="Cùng công cụ, khác cách dùng">
+  <header class="chap"><div class="chap-t"><span class="num">07</span><h2>Cùng công cụ, khác cách dùng</h2></div></header>
+  <p class="reveal">Cùng một công cụ, Huy hỏi AI đáp án, còn Bảo nhờ AI hỏi lại mình.</p>
+  <div class="split reveal">
+    <div class="sa"><h3>AI làm thay</h3><ol><li>Đọc qua đề</li><li>Chụp đề, đưa cho Gemini</li><li>Chép đáp án xuống bài</li><li>Xong 3 đến 4 đề trong khoảng 30 phút</li></ol><div class="res" style="color:var(--a-t)">Lên lớp bị hỏi lại, nhiều lần không trả lời được</div></div>
+    <div class="sb"><h3>AI ra đề</h3><ol><li>Còn sức thì tự làm đề</li><li>Câu khó thì tra Google</li><li>Nhờ AI tạo quiz để luyện từ vựng</li><li>Hôm quá mệt thì nhờ AI hướng dẫn</li></ol><div class="res" style="color:var(--b)">Đổi cách nhớ từ vựng, chưa nói tới điểm số</div></div>
   </div>
-  <figure class="reveal">
-    <div class="media light v916" data-img="S3" data-alt="Tác giả hỏi AI vì sao câu này dùng thì quá khứ và câu AI giải thích">Ảnh màn hình S3 · hỏi AI "vì sao dùng thì quá khứ?"</div>
-    <figcaption>Cùng một ứng dụng, khi được hỏi "vì sao", AI trả lời bằng một lời giải thích thay vì một đáp án.</figcaption>
-  </figure>
   <div class="qcard reveal">
-    <div class="face" data-img="P4" data-alt="Giảng viên tiếng Anh cơ bản">Ảnh P4 · giảng viên</div>
-    <div><span class="mark">“</span><q><span class="ph">[TRÍCH GV8: giảng viên phân biệt hai cách dùng]</span></q><div class="who"><span class="ph">[Tên]</span>, giảng viên tiếng Anh cơ bản</div></div>
+    <div class="face" data-img="P4" data-alt="Giảng viên tiếng Anh">Ảnh P4 · giảng viên</div>
+    <div><span class="mark">“</span><q>Nhờ AI giúp và để AI làm hộ nó khác nhau hoàn toàn. (…) Còn nếu như các bạn sử dụng, nhờ AI làm hộ bài, có nghĩa là chúng ta phụ thuộc hoàn toàn vào nó và các bạn không có được cái kiến thức nào cả.</q><div class="who">ThS. Trần Thu Hằng, giảng viên tiếng Anh</div></div>
   </div>
-  <div class="note ed"><b>Ghi chú:</b> chỉnh câu "thứ tự dùng" và dòng kết quả của bảng so sánh theo lời kể thật của A, B và giảng viên. Câu chú thích dưới ảnh S3 chỉ giữ nếu AI thật sự trả lời như vậy.</div>
+    <aside class="tips reveal">
+    <h3>Gợi ý sử dụng AI hợp lý trong học tập</h3>
+    <ol>
+      <li><b>Khi ôn bài:</b> “Ra cho mình 5 câu trắc nghiệm về thì hiện tại hoàn thành. Đừng hiện đáp án. Mình trả lời xong thì chấm và giải thích câu sai.”</li>
+      <li><b>Khi bí một câu:</b> “Mình không làm được câu này [dán đề]. Đừng đưa đáp án, hỏi mình từng bước để mình tự giải.”</li>
+      <li><b>Khi đã làm xong:</b> “Đây là bài mình tự làm [dán bài]. Đừng sửa hộ. Chỉ ra câu sai và cho mình biết nên xem lại phần ngữ pháp nào.”</li>
+    </ol>
+    <h4>Trước khi nộp, gấp máy lại</h4>
+    <ul>
+      <li>Mình có giải thích được vì sao đáp án đúng không?</li>
+      <li>Đổi đề một chút, mình có tự làm lại được không?</li>
+      <li>Bị gọi lên bảng ngay bây giờ, mình có làm được không?</li>
+    </ul>
+  </aside>
 </section>
 
 <!-- ================= KHỐI 8 ================= -->
-<section data-thread="gv" id="khoi-8">
-  <div class="blk ed">Khối 8</div>
-  <h2><small>Phần 3</small>Cô đã đổi cách dạy</h2>
-  <p class="reveal">Từ <span class="ph">[thời điểm]</span>, <span class="ph">[giảng viên]</span> bắt đầu <span class="ph">[TRÍCH GV9: những thay đổi đã làm, ví dụ kiểm tra tại lớp, gọi trả lời miệng, chấm cả quá trình]</span>.</p>
+<section data-thread="gv" id="khoi-8" data-tag="Đổi cách kiểm tra">
+  <header class="chap"><div class="chap-t"><span class="num">08</span><h2>Vấn đáp và viết tay</h2></div></header>
+  <p class="reveal">Sau khi phát hiện sinh viên nhờ AI làm bài giúp, cô Hằng đổi cả cách dạy lẫn cách kiểm tra trên lớp. Kiểm tra thì “luôn luôn là sẽ kiểm tra trực tiếp bằng cách là vấn đáp tại lớp”. Bài viết thì cô yêu cầu “hoàn toàn là viết tay, chứ không được đánh máy”, vì đó là cách “hạn chế rất nhiều cái việc các bạn sử dụng AI trong học tập”.</p>
   <figure class="reveal">
-    <div class="media" data-video="M4b"><div><div class="play"></div>Video M4b · giảng viên nói về thay đổi cách dạy và lời khuyên (40–60 giây)</div></div>
+    <div class="media" data-img="P11" data-alt="Cô Hằng đọc bài của sinh viên, bảng điểm mở trên laptop phía trước">Ảnh P11 · giảng viên làm việc trên máy tính ở nhà (bảng điểm danh / soạn đề)</div>
+    <figcaption>Cô Hằng đọc lại bài của sinh viên, bảng điểm mở trên máy tính.</figcaption>
   </figure>
-  <p class="reveal">Với sinh viên, lời khuyên của <span class="ph">[giảng viên]</span> là <span class="ph">[TRÍCH GV10]</span>.</p>
-  <div class="policy reveal">Ở cấp chính sách, Thông tư 49/2026/TT-BGDĐT của Bộ Giáo dục và Đào tạo, ban hành ngày 30/6/2026 và có hiệu lực từ 15/8/2026, xác định <em>“công nghệ và trí tuệ nhân tạo là công cụ hỗ trợ, không thay thế trách nhiệm chuyên môn và trách nhiệm học thuật của cơ sở giáo dục, giảng viên và người học”</em>. Thông tư cũng xếp việc không công bố, hoặc công bố không đầy đủ, việc sử dụng trí tuệ nhân tạo khi có yêu cầu vào các hành vi vi phạm liêm chính học thuật.</div>
-  <div class="note ed"><b>Nhánh:</b> giảng viên chưa thay đổi gì (câu GV9) → đổi tên khối thành "Giảng viên có thể làm gì?" và chỉ dẫn lời giảng viên về điều cô dự định hoặc đề xuất.</div>
+  <p class="reveal">Được hỏi sẽ nói gì với sinh viên năm nhất đang dùng AI làm bài tiếng Anh, cô Hằng khuyên dùng những công cụ hiện đại “làm sao một cách khoa học, thông minh và phải có sáng tạo”.</p>
+  <div class="policy reveal">Thông tư 49/2026/TT-BGDĐT của Bộ Giáo dục và Đào tạo, ban hành ngày 30/6/2026 và có hiệu lực từ 15/8/2026, xác định <em>“công nghệ và trí tuệ nhân tạo là công cụ hỗ trợ, không thay thế trách nhiệm chuyên môn và trách nhiệm học thuật của cơ sở giáo dục, giảng viên và người học”</em>. Thông tư cũng xếp việc không công bố, hoặc công bố không đầy đủ, việc sử dụng trí tuệ nhân tạo khi có yêu cầu vào các hành vi vi phạm liêm chính học thuật.</div>
 </section>
 
 <!-- ================= KHỐI 9 ================= -->
-<section data-thread="both" id="khoi-9">
-  <div class="blk ed">Khối 9</div>
-  <h2 class="n"><small>Kết</small>Câu hỏi để lại</h2>
-  <figure class="reveal">
-    <div class="media light" data-img="P9" data-alt="Lớp học trống">Ảnh P9 · lớp học trống hoặc hành lang</div>
-  </figure>
-  <p class="reveal">Học kỳ sắp kết thúc. <span class="ph">[A]</span> và <span class="ph">[B]</span> sẽ cùng ngồi vào phòng thi, cùng một đề, không điện thoại.</p>
-  <p class="reveal ta"><span class="ph">[TRÍCH A7: A nói một câu về kỳ thi tới]</span></p>
-  <p class="reveal tb"><span class="ph">[TRÍCH B7: B nói một câu về kỳ thi tới]</span></p>
-  <p class="ending reveal">Lần tới mở camera trước một bài tập tiếng Anh,<br>ít nhất bạn đã biết mình đang chọn cách nào.</p>
+<section data-thread="both" id="khoi-9" data-tag="Nếu được chọn lại">
+  <header class="chap">
+    <figure class="hero"><div class="hero-img" data-img="P9" data-alt="Góc bàn học buổi tối, tờ đề và chiếc bút trên bàn, không có người"></div><figcaption>Ảnh dàn dựng.</figcaption></figure>
+    <div class="chap-t"><span class="num">09</span><h2>Nếu được chọn lại</h2></div>
+  </header>
+  <p class="reveal ta">Được hỏi nếu bắt đầu lại học kỳ thì sẽ học thế nào, Huy nói sẽ vẫn dùng AI, nhưng theo cách khác: “Nếu mà được lựa chọn lại thì mình sẽ học và sử dụng AI để trau dồi lại kiến thức, trau dồi lại cái vốn từ vựng của mình… Mình sẽ tra và nghiên cứu cẩn thận hơn, từng từ, từng câu và ngữ pháp.” Huy muốn tránh cảnh lên lớp bị giáo viên hỏi lại mà không trả lời được, và chuẩn bị sẵn cho những kỳ thi sắp tới.</p>
+  <p class="reveal tb">Còn Bảo, những hôm còn sức, “chắc chắn 100% là sẽ tự làm đề”.</p>
+  <p class="reveal">Huy dùng AI để dành thời gian cho công việc online. Được hỏi về lý do bận đi làm thêm nói chung, cô Hằng nói thẳng: “Với cá nhân tôi thì lý do này là lý do không thuyết phục. Bởi vì các bạn phải hiểu rằng nhiệm vụ chính của các bạn sinh viên bây giờ đó là học tập.” Đi làm thêm, theo cô, có thể có thêm thu nhập và kinh nghiệm sống.</p>
+  <p class="ending reveal">“Tuy nhiên đó chỉ là việc thứ yếu. Cái việc chính đó là chúng ta phải dành nhiều thời gian hơn cả cho việc học tập.”</p>
 </section>
 
 <!-- ================= KHỐI 10 ================= -->
 <section id="minh-bach">
-  <div class="blk ed">Khối 10</div>
   <div class="box">
-    <h3>Bài viết này đã dùng AI thế nào?</h3>
-    <ul>
-      <li><b>AI hỗ trợ:</b> gợi ý dàn ý, hỗ trợ thiết kế và viết mã trang web, soạn nháp câu hỏi mini-test<span class="ph">[ (giảng viên đã duyệt): chỉ giữ khi giảng viên duyệt thật]</span>, chép lời phỏng vấn tự động để tác giả đối chiếu.</li>
-      <li><b>Tác giả tự làm:</b> phỏng vấn, quay và dựng video, viết và biên tập, kiểm chứng số liệu.</li>
-    </ul>
-    <h3>Phương pháp</h3>
-    <p>Bài viết dựa trên phỏng vấn 1 giảng viên tiếng Anh cơ bản và <span class="ph">[số]</span> sinh viên, thực hiện từ <span class="ph">[ngày]</span> đến <span class="ph">[ngày]</span>/12/2026. Nhân vật A được đổi tên theo đề nghị. Cảnh tái hiện được ghi chú rõ. <span class="ph">[Tất cả nhân vật đã đồng ý tham gia và đồng ý đăng: chỉ giữ khi đã có đủ phiếu đồng ý]</span></p>
     <h3>Nguồn</h3>
     <ol>
       <li><a href="https://www.quanlynhanuoc.vn/2025/05/27/sinh-vien-viet-nam-voi-viec-su-dung-tri-tue-nhan-tao-thuc-trang-nhan-thuc-va-dinh-huong/" target="_blank" rel="noopener">Sinh viên Việt Nam với việc sử dụng trí tuệ nhân tạo: thực trạng, nhận thức và định hướng</a>. Tạp chí Quản lý nhà nước, 27/05/2025.</li>
@@ -394,37 +564,60 @@
 </section>
 </main>
 
-<footer>Bài và video: <span class="ph">[Tên tác giả]</span> · Tác phẩm báo chí đa phương tiện, học phần Viết cho Truyền thông đa phương tiện · Học viện Báo chí và Tuyên truyền · 12/2026</footer>
 
 <script>
 /* ==================== CAU_HINH: SỬA Ở ĐÂY ==================== */
 const CAU_HINH = {
-  // Số giây AI giải xong bài trong thử nghiệm M8 của tác giả. Để null khi chưa đo.
-  AI_GIAY: null,
-  // Mini-test: [câu hỏi, [các lựa chọn], vị trí đáp án đúng (đếm từ 0)]
+  // Mini-test: [câu hỏi, [các lựa chọn], vị trí đáp án đúng (đếm từ 0), giải thích hiện sau khi chấm]
   CAU_HOI: [
-    ['She ___ to school by bus every day.', ['go','goes','going','is go'], 1],
-    ['Yesterday we ___ a movie at home.', ['watch','watching','watched','are watched'], 2],
-    ['This book is ___ than that one.', ['interesting','interestinger','more interesting','most interesting'], 2],
-    ['There ___ two students in the room.', ['is','are','be','has'], 1],
-    ['Look! It ___ outside.', ['rains','is raining','rained','rain'], 1]
+    ['I ___ English for ten years, but speaking is still hard for me.', ['learn','am learning','have learned','learned'], 2,
+      'Hành động bắt đầu trong quá khứ và còn kéo dài đến hiện tại, có "for ten years": dùng thì hiện tại hoàn thành (have + V3).'],
+    ['She ___ to Da Nang three times so far this year.', ['went','has been','was','goes'], 1,
+      '"So far this year" (tính đến giờ trong năm nay) là dấu hiệu của thì hiện tại hoàn thành. "Has been to" nghĩa là đã từng đến.'],
+    ['When I was a child, I ___ comics every weekend.', ['have read','read','had read','am reading'], 1,
+      '"When I was a child" là mốc đã qua hẳn, nên dùng quá khứ đơn. Không dùng hiện tại hoàn thành với một mốc quá khứ cụ thể.'],
+    ['This exercise is ___ than the one we did yesterday.', ['more easy','easiest','easier','more easier'], 2,
+      'Tính từ ngắn "easy" so sánh hơn thêm -er (y đổi thành i): easier. Không dùng "more" cùng với -er.'],
+    ['English ___ in many countries around the world.', ['speaks','is spoken','is speaking','spoke'], 1,
+      'Chủ ngữ "English" không tự nói được, nên dùng câu bị động: is + V3 (spoken).']
   ]
 };
 /* ============================================================ */
 
-// Chế độ nháp: bật khi còn ô vàng. Thêm ?xem=sach vào cuối link để xem như bản đăng.
+// Mặc định là bản đăng. Thêm ?nhap vào cuối link để xem bản nháp: hiện ghi chú biên tập, ô vàng và phác thảo.
 (function(){
   const n=document.querySelectorAll('.ph').length;
-  const clean=new URLSearchParams(location.search).get('xem')==='sach';
-  if(n>0 && !clean){document.body.classList.add('draft');document.getElementById('phcount').textContent=n;}
+  const nhap=new URLSearchParams(location.search).has('nhap');
+  if(nhap){document.body.classList.add('draft');const pc=document.getElementById('phcount');if(pc)pc.textContent=n;}
 })();
+
+// Chưa có ảnh thật: ở bản nháp (?nhap) hiện phác thảo phac-thao/<mã>.svg. Ở bản đăng thì ẩn hẳn ô đó.
+function phacThao(box){
+  if(!document.body.classList.contains('draft')){
+    const card=box.closest('.qcard,.namecard');
+    if(card){box.remove(); card.classList.add('noface');}
+    else (box.closest('figure')||box).style.display='none';
+    return;
+  }
+  const code=box.dataset.img||box.dataset.video, isVid=!!box.dataset.video;
+  const label=box.textContent.replace('CẢNH TÁI HIỆN','').trim(), url='phac-thao/'+code+'.svg';
+  const probe=new Image();
+  probe.onload=()=>{
+    box.classList.add('sk'); box.style.backgroundImage='url("'+url+'")';
+    const cap=document.createElement('span'); cap.className='sk-cap'; cap.textContent='Phác thảo · '+label;
+    const keep=[...box.querySelectorAll('.reenact, video')];
+    box.replaceChildren(cap,...keep);
+    if(isVid){const pl=document.createElement('div'); pl.className='play'; box.appendChild(pl);}
+  };
+  probe.src=url;
+}
 
 // Ảnh: tìm media/<mã>.jpg, .jpeg, .png, .webp. Có thì thay ô giữ chỗ.
 document.querySelectorAll('[data-img]').forEach(box=>{
   const exts=['jpg','jpeg','png','webp','JPG','PNG']; let i=0;
   const img=new Image(); img.alt=box.dataset.alt||''; img.decoding='async';
   img.onload=()=>{box.classList.add('has');box.replaceChildren(img);};
-  img.onerror=()=>{if(++i<exts.length) img.src='media/'+box.dataset.img+'.'+exts[i];};
+  img.onerror=()=>{if(++i<exts.length) img.src='media/'+box.dataset.img+'.'+exts[i]; else phacThao(box);};
   img.src='media/'+box.dataset.img+'.'+exts[0];
 });
 
@@ -439,44 +632,45 @@ document.querySelectorAll('[data-video]').forEach(box=>{
     [...box.children].forEach(c=>{if(c!==v && !c.classList.contains('reenact')) c.remove();});
     v.style.display='';
   },{once:true});
-  v.addEventListener('error',()=>v.remove(),{once:true});
+  v.addEventListener('error',()=>{v.remove(); phacThao(box);},{once:true});
+  if(box.dataset.poster) v.poster='media/'+box.dataset.poster+'.jpg';
   v.src='media/'+box.dataset.video+'.mp4';
+});
+
+// Chống chữ mồ côi (dự phòng cho trình duyệt cũ): nối hai chữ cuối đoạn bằng khoảng trắng không ngắt
+document.querySelectorAll('p,li,q,figcaption,.who,.res,.chat-f,.msg,.policy').forEach(el=>{
+  const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT), ns=[]; let n;
+  while(n=w.nextNode()) if(n.nodeValue.trim()) ns.push(n);
+  for(let k=ns.length-1;k>=0;k--){
+    const v=ns[k].nodeValue, s=v.replace(/\s+$/,''), i=s.lastIndexOf(' ');
+    if(i>=0){ ns[k].nodeValue=s.slice(0,i)+'\u00a0'+s.slice(i+1)+v.slice(s.length); break; }
+  }
 });
 
 // Thanh tiến độ và nhãn mạch đang đọc
 const bar=document.getElementById('progress'), tag=document.getElementById('thread');
-const labels={a:['Mạch 1 · Chụp, dịch, nộp','#c2532f'],b:['Mạch 2 · Một con AI khác','#1f7d74'],gv:['Góc giảng viên','#3b4cb8'],both:['Hai mạch gặp nhau','#1a1c24']};
+const labels={a:['Lê Đức Huy','#ff4a50'],b:['Nguyễn Gia Bảo','#38b56c'],gv:['Cô Hằng','#ece8e1'],both:['Hai cách dùng','#ece8e1']};
 function onScroll(){
   const h=document.documentElement; bar.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%';
-  let cur=null; document.querySelectorAll('section[data-thread]').forEach(s=>{const r=s.getBoundingClientRect(); if(r.top<innerHeight*.5&&r.bottom>innerHeight*.5) cur=s.dataset.thread;});
-  if(cur){tag.textContent=labels[cur][0]; tag.style.color=labels[cur][1]; tag.classList.add('on');} else tag.classList.remove('on');
+  let cur=null,sec=null; document.querySelectorAll('section[data-tag]').forEach(s=>{const r=s.getBoundingClientRect(); if(r.top<innerHeight*.5&&r.bottom>innerHeight*.5){sec=s;cur=s.dataset.thread||'both';}});
+  if(cur){const n=sec.querySelector('.num');const h=sec.querySelector('h2');tag.textContent=(n?n.textContent+'. ':'')+(h?h.textContent:sec.dataset.tag); tag.style.color=labels[cur][1]; bar.style.background=labels[cur][1]; tag.classList.add('on');} else {tag.classList.remove('on'); bar.style.background='';}
 }
 addEventListener('scroll',onScroll,{passive:true});
 
-// Hiện dần khi cuộn tới, số chạy
-const fmt=x=>x.toLocaleString('vi-VN',{maximumFractionDigits:1});
-function countUp(b){
-  const to=parseFloat(b.dataset.count), suf=b.dataset.suffix||''; const t0=performance.now(), d=1100;
-  (function step(t){const k=Math.min(1,(t-t0)/d); b.textContent=fmt(Math.round(to*(1-Math.pow(1-k,3))*10)/10)+suf; if(k<1) requestAnimationFrame(step);})(t0);
-}
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Hiện dần khi cuộn tới
 const io=new IntersectionObserver(es=>es.forEach(e=>{
   if(!e.isIntersecting) return;
-  e.target.classList.add('show');
-  const b=e.target.querySelector && e.target.querySelector('b[data-count]');
-  if(b && !reduce) countUp(b);
-  io.unobserve(e.target);
-}),{threshold:.2});
-document.querySelectorAll('.reveal,.stat,.split').forEach(el=>io.observe(el));
-document.querySelectorAll('.split li').forEach((li,i)=>li.style.transitionDelay=((i%4)*.2)+'s');
+  e.target.classList.add('show'); io.unobserve(e.target);
+}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
 // Mini-test
 const Q=CAU_HINH.CAU_HOI;
 const qs=document.getElementById('qs'), done=document.getElementById('done'), timer=document.getElementById('timer');
 const ans=Array(Q.length).fill(null); let t0, tick;
 document.getElementById('start').onclick=e=>{
-  e.target.style.display='none'; done.style.display='inline-block'; t0=Date.now();
-  tick=setInterval(()=>timer.textContent='⏱ '+Math.floor((Date.now()-t0)/1000)+' giây',250);
+  e.target.style.display='none'; done.style.display='inline-block'; t0=Date.now(); timer.style.marginLeft='0';
+  tick=setInterval(()=>timer.textContent='Đồng hồ: '+Math.floor((Date.now()-t0)/1000)+' giây',250);
   qs.innerHTML=Q.map((q,i)=>`<div class="q"><p>${i+1}. ${q[0]}</p><div class="opts" role="group" aria-label="Câu ${i+1}">${q[1].map((o,j)=>`<button type="button" data-q="${i}" data-o="${j}">${o}</button>`).join('')}</div></div>`).join('');
   qs.querySelectorAll('button').forEach(b=>b.onclick=()=>{
     if(done.dataset.fin) return;
@@ -488,10 +682,10 @@ document.getElementById('start').onclick=e=>{
 done.onclick=()=>{
   clearInterval(tick); done.disabled=true; done.dataset.fin=1;
   const sec=Math.round((Date.now()-t0)/1000); let score=0;
-  Q.forEach((q,i)=>{const bs=qs.querySelectorAll(`[data-q="${i}"]`); bs[q[2]].classList.add('ok'); if(ans[i]===q[2]) score++; else bs[ans[i]].classList.add('bad');});
-  const ai=CAU_HINH.AI_GIAY==null?'<span class="ph">[SỐ]</span>':CAU_HINH.AI_GIAY;
+  Q.forEach((q,i)=>{const bs=qs.querySelectorAll(`[data-q="${i}"]`); bs[q[2]].classList.add('ok'); if(ans[i]===q[2]) score++; else bs[ans[i]].classList.add('bad');
+    const ex=document.createElement('p'); ex.className='expl'; ex.textContent=q[3]; bs[0].parentNode.after(ex);});
   const r=document.getElementById('result'); r.style.display='block';
-  r.innerHTML=`<b>Bạn đúng ${score}/${Q.length} câu trong ${sec} giây.</b><div class="vs"><div>Bạn<b>${sec} giây</b></div><div>AI (thử nghiệm của tác giả)<b>${ai} giây</b></div></div><p style="margin:12px 0 0;font-size:16px">AI nhanh hơn thì không có gì lạ. Nhưng ${Q.length===5?'năm':Q.length} đáp án vừa rồi là do chính bạn nghĩ ra.</p>`;
+  r.innerHTML=`<b>Bạn đúng ${score}/${Q.length} câu trong ${sec} giây.</b><p style="margin:12px 0 0;font:400 15px/1.55 var(--sans);color:var(--muted)">Đáp án đúng tô xanh, câu chọn sai tô đỏ. Lời giải thích nằm ngay dưới từng câu.</p>`;
 };
 </script>
 </body>
